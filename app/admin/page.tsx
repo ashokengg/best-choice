@@ -37,6 +37,10 @@ export default function AdminPage() {
   const [accessDenied, setAccessDenied] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [pendingAccess, setPendingAccess] = useState<{
+    user: ManagedUser;
+    role: 'customer' | 'shopkeeper';
+  } | null>(null);
 
   const loadUsers = useCallback(async () => {
     setIsLoading(true);
@@ -105,6 +109,13 @@ export default function AdminPage() {
       setError(updateError instanceof Error ? updateError.message : TEXT.api.admin.updateFailed);
     } finally {
       setLoadingUserId('');
+      setPendingAccess(null);
+    }
+  };
+
+  const confirmAccessChange = () => {
+    if (pendingAccess) {
+      void updateAccess(pendingAccess.user, pendingAccess.role);
     }
   };
 
@@ -172,7 +183,11 @@ export default function AdminPage() {
                         className={styles.roleSelect}
                         disabled={loadingUserId === user.id}
                         id={`role-${user.id}`}
-                        onChange={(event) => void updateAccess(user, event.target.value as 'customer' | 'shopkeeper')}
+                        onChange={(event) => {
+                          const selectedRole = event.target.value as 'customer' | 'shopkeeper';
+                          event.target.value = user.role;
+                          setPendingAccess({ user, role: selectedRole });
+                        }}
                         value={user.role}
                       >
                         <option value="customer">{TEXT.admin.customer}</option>
@@ -207,6 +222,42 @@ export default function AdminPage() {
             </nav>
           )}
         </>
+      )}
+
+      {pendingAccess && (
+        <div className={styles.dialogBackdrop} role="presentation">
+          <section
+            aria-labelledby="access-confirm-title"
+            aria-modal="true"
+            className={styles.dialog}
+            role="dialog"
+          >
+            <p className={styles.dialogEyebrow}>Confirm access change</p>
+            <h2 id="access-confirm-title">Change account access?</h2>
+            <p>
+              Change <strong>{pendingAccess.user.name}</strong> from{' '}
+              <strong>{pendingAccess.user.role}</strong> to{' '}
+              <strong>{pendingAccess.role}</strong>?
+            </p>
+            <div className={styles.dialogActions}>
+              <button
+                className={styles.dialogCancel}
+                onClick={() => setPendingAccess(null)}
+                type="button"
+              >
+                Cancel
+              </button>
+              <button
+                className={styles.dialogConfirm}
+                disabled={loadingUserId === pendingAccess.user.id}
+                onClick={confirmAccessChange}
+                type="button"
+              >
+                Confirm change
+              </button>
+            </div>
+          </section>
+        </div>
       )}
     </main>
   );

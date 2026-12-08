@@ -15,9 +15,11 @@ import { useSearch } from './components/searchBar';
 import SearchProductsModal from './components/SearchProductsModal';
 import { SHOP_LOCATION } from './config/shop';
 import { PRODUCTS } from './config/products';
-import { DEFAULT_SPECIAL_ITEMS, MAX_SPECIAL_ITEMS } from './config/specialItems';
+import { DEFAULT_SPECIAL_ITEMS } from './config/specialItems';
 import { TEXT } from './constants';
 import styles from './Header.module.css';
+import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import { isDefaultAdminEmail } from '../lib/adminAccess';
 
 function Header() { 
 const router = useRouter();
@@ -31,21 +33,26 @@ const [isAdmin, setIsAdmin] = useState(false);
 const [userName, setUserName] = useState('');
 const [userEmail, setUserEmail] = useState('');
 const [userPhone, setUserPhone] = useState('');
+const [isProfileOpen, setIsProfileOpen] = useState(false);
+const [profileFirstName, setProfileFirstName] = useState('');
+const [profileLastName, setProfileLastName] = useState('');
+const [profileEmail, setProfileEmail] = useState('');
+const [profilePhone, setProfilePhone] = useState('');
+const [profileBaseline, setProfileBaseline] = useState({ firstName: '', lastName: '', email: '', phone: '' });
+const [profileError, setProfileError] = useState('');
+const [isSavingProfile, setIsSavingProfile] = useState(false);
 const [authError, setAuthError] = useState('');
 const [accountMenuAnchor, setAccountMenuAnchor] = useState<HTMLElement | null>(null);
 const [specialItems, setSpecialItems] = useState<string[]>(DEFAULT_SPECIAL_ITEMS);
-const [specialItemsDraft, setSpecialItemsDraft] = useState<string[]>(DEFAULT_SPECIAL_ITEMS);
-const [isEditingSpecialItems, setIsEditingSpecialItems] = useState(false);
-const [isSavingSpecialItems, setIsSavingSpecialItems] = useState(false);
 const [specialItemsError, setSpecialItemsError] = useState('');
-const [festivalAnimationEnabled, setFestivalAnimationEnabled] = useState(false);
-const [isFestivalAnimationLoading, setIsFestivalAnimationLoading] = useState(true);
-const [isFestivalAnimationSaving, setIsFestivalAnimationSaving] = useState(false);
-const [festivalAnimationError, setFestivalAnimationError] = useState('');
 const [isGettingDirections, setIsGettingDirections] = useState(false);
 const [directionsError, setDirectionsError] = useState('');
-const isProductDetailsPage = PRODUCTS.some((product) => pathname === `/${product.slug}`);
 const closeProductSearch = useCallback(() => setSearchTerm(''), [setSearchTerm]);
+
+useEffect(() => {
+  if (pathname === '/') setSearchTerm('');
+}, [pathname, setSearchTerm]);
+
 const visibleSpecialItems = specialItems
   .map((slug) => PRODUCTS.find((product) => product.slug === slug))
   .filter((product) => product !== undefined);
@@ -69,7 +76,10 @@ const visibleSpecialItems = specialItems
           if (!response.ok) throw new Error(result.error || TEXT.checkout.accountError);
           if (active) {
             setIsSignedIn(true);
-            setIsShopkeeper(result.user?.role === 'shopkeeper');
+            setIsShopkeeper(
+              result.user?.role === 'shopkeeper'
+              || (result.user?.role === 'admin' && isDefaultAdminEmail(result.user?.email)),
+            );
             setIsAdmin(result.user?.role === 'admin');
             setUserName(typeof result.user?.name === 'string' ? result.user.name : '');
             setUserEmail(typeof result.user?.email === 'string' ? result.user.email : '');
@@ -110,28 +120,80 @@ const visibleSpecialItems = specialItems
     return () => { active = false; };
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    fetch('/api/festival-animation')
-      .then(async (response) => {
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || TEXT.header.festivalAnimationLoadError);
-        if (typeof result.enabled !== 'boolean') {
-          throw new Error(TEXT.header.festivalAnimationInvalidSetting);
-        }
-        if (active) setFestivalAnimationEnabled(result.enabled);
-      })
-      .catch((error: unknown) => {
-        console.error('Could not load the festival animation setting.', error);
-        if (active) setFestivalAnimationError(
-          error instanceof Error ? error.message : TEXT.header.festivalAnimationLoadError,
-        );
-      })
-      .finally(() => {
-        if (active) setIsFestivalAnimationLoading(false);
+  const openProfileEditor = () => {
+    const nameParts = userName.trim().split(/\s+/).filter(Boolean);
+    const firstName = nameParts.shift() || '';
+    const lastName = nameParts.join(' ');
+    setProfileFirstName(firstName);
+    setProfileLastName(lastName);
+    setProfileEmail(userEmail);
+    setProfilePhone(userPhone);
+    const baseline = {
+      firstName,
+      lastName,
+      email: userEmail,
+      phone: userPhone,
+    };
+    setProfileBaseline(baseline);
+    setProfileError('');
+    setAccountMenuAnchor(null);
+    setIsProfileOpen(true);
+  };
+
+  const profileDirty =
+    profileFirstName.trim() !== profileBaseline.firstName
+    || profileLastName.trim() !== profileBaseline.lastName
+    || profileEmail.trim().toLowerCase() !== profileBaseline.email.trim().toLowerCase()
+    || profilePhone !== profileBaseline.phone;
+
+  const saveProfile = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setProfileError('');
+
+    if (!profileFirstName.trim() || !profileLastName.trim()) {
+      setProfileError('First name and last name are required.');
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(profilePhone)) {
+      setProfileError('Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (profileEmail.trim() && !/^[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}$/i.test(profileEmail.trim())) {
+      setProfileError('Enter a valid email address.');
+      return;
+    }
+
+    setIsSavingProfile(true);
+    try {
+      const response = await fetch('/api/auth/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: profileFirstName.trim(),
+          lastName: profileLastName.trim(),
+          email: profileEmail.trim(),
+          phone: profilePhone,
+        }),
       });
-    return () => { active = false; };
-  }, []);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not update profile.');
+
+      setUserName(result.user.name);
+      setUserEmail(result.user.email || '');
+      setUserPhone(result.user.phone);
+      setProfileBaseline({
+        firstName: result.user.firstName,
+        lastName: result.user.lastName,
+        email: result.user.email || '',
+        phone: result.user.phone,
+      });
+      setIsProfileOpen(false);
+    } catch (error) {
+      setProfileError(error instanceof Error ? error.message : 'Could not update profile.');
+    } finally {
+      setIsSavingProfile(false);
+    }
+  };
 
   const handleAccountButton = async () => {
     if (!isSignedIn) {
@@ -165,108 +227,20 @@ const visibleSpecialItems = specialItems
 
   const openShopDirections = () => {
     setDirectionsError('');
-    if (!navigator.geolocation) {
-      setDirectionsError(TEXT.header.locationUnavailable);
-      return;
-    }
 
-    const mapsWindow = window.open('about:blank', '_blank');
-    if (mapsWindow) mapsWindow.opener = null;
-    setIsGettingDirections(true);
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const origin = `${position.coords.latitude},${position.coords.longitude}`;
-        const destination = `${SHOP_LOCATION.latitude},${SHOP_LOCATION.longitude}`;
-        const mapsUrl = new URL('https://www.google.com/maps/dir/');
-        mapsUrl.search = new URLSearchParams({
-          api: '1',
-          origin,
-          destination,
-          travelmode: 'driving',
-        }).toString();
-        if (mapsWindow && !mapsWindow.closed) {
-          mapsWindow.location.href = mapsUrl.toString();
-        } else {
-          window.location.assign(mapsUrl.toString());
-        }
-        setIsGettingDirections(false);
-      },
-      (error) => {
-        if (mapsWindow && !mapsWindow.closed) mapsWindow.close();
-        setDirectionsError(
-          error.code === error.PERMISSION_DENIED
-            ? TEXT.header.locationPermissionDenied
-            : error.code === error.POSITION_UNAVAILABLE
-              ? TEXT.header.locationUnavailable
-              : TEXT.header.locationTimeout,
-        );
-        setIsGettingDirections(false);
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
-    );
+    const destination = `${SHOP_LOCATION.latitude},${SHOP_LOCATION.longitude}`;
+    const destinationMapsUrl = new URL('https://www.google.com/maps/dir/');
+    destinationMapsUrl.search = new URLSearchParams({
+      api: '1',
+      destination,
+      travelmode: 'driving',
+    }).toString();
+
+    window.location.assign(destinationMapsUrl.toString());
+    setIsGettingDirections(false);
   };
 
-  const toggleSpecialItem = (slug: string) => {
-    setSpecialItemsDraft((current) => {
-      if (current.includes(slug)) return current.filter((itemSlug) => itemSlug !== slug);
-      if (current.length >= MAX_SPECIAL_ITEMS) return current;
-      return [...current, slug];
-    });
-  };
 
-  const openSpecialItemsEditor = () => {
-    setSpecialItemsDraft(specialItems);
-    setSpecialItemsError('');
-    setIsEditingSpecialItems(true);
-  };
-
-  const saveSpecialItems = async () => {
-    setIsSavingSpecialItems(true);
-    setSpecialItemsError('');
-    try {
-      const response = await fetch('/api/special-items', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: specialItemsDraft }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || TEXT.header.saveSpecialItemsError);
-      if (!Array.isArray(result.items)) throw new Error(TEXT.header.invalidServerSpecialItems);
-      setSpecialItems(result.items);
-      setIsEditingSpecialItems(false);
-    } catch (error) {
-      console.error('Could not save header special items.', error);
-      setSpecialItemsError(error instanceof Error ? error.message : TEXT.header.saveSpecialItemsError);
-    } finally {
-      setIsSavingSpecialItems(false);
-    }
-  };
-
-  const toggleFestivalAnimation = async () => {
-    setIsFestivalAnimationSaving(true);
-    setFestivalAnimationError('');
-    try {
-      const response = await fetch('/api/festival-animation', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ enabled: !festivalAnimationEnabled }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || TEXT.header.festivalAnimationUpdateError);
-      if (typeof result.enabled !== 'boolean') {
-        throw new Error(TEXT.header.festivalAnimationInvalidSetting);
-      }
-      setFestivalAnimationEnabled(result.enabled);
-      window.dispatchEvent(new CustomEvent('festival-animation-change', { detail: result.enabled }));
-    } catch (error) {
-      console.error('Could not update the festival animation setting.', error);
-      setFestivalAnimationError(
-        error instanceof Error ? error.message : TEXT.header.festivalAnimationUpdateError,
-      );
-    } finally {
-      setIsFestivalAnimationSaving(false);
-    }
-  };
 
   return (
     <>
@@ -291,15 +265,37 @@ const visibleSpecialItems = specialItems
             <span>{TEXT.header.brand}</span>
             <span>{TEXT.header.brandSubtitle}</span>
           </div>
+          <Link
+            aria-label={TEXT.header.homeAria}
+            className={styles.headerHomeLink}
+            href="/"
+            title="Home"
+          >
+            <HomeRoundedIcon aria-hidden="true" />
+            <span>Home</span>
+          </Link>
         </div>
+        {pathname !== '/cart' && !pathname.startsWith('/cart/') && pathname !== '/checkout' && !pathname.startsWith('/checkout/') && (
+          <input
+            type="text"
+            spellCheck={false}
+            placeholder={TEXT.header.searchPlaceholder}
+            className="search-input header-top-search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+        )}
         <div className="header-actions">
           <div className="header-mobile-shortcuts">
-            <Link aria-label={TEXT.header.favoritesAria(favoriteCount)} className="header-favorites-link" href="/favorites">
-              <FavoriteBorderIcon aria-hidden="true" />
-              <span>{TEXT.header.favorites}</span>
-              {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
-            </Link>
-            <Button
+            <div className={styles.mobileShortcutLeft}>
+            {!isAdmin && !isShopkeeper && (
+              <Link aria-label={TEXT.header.favoritesAria(favoriteCount)} className="header-favorites-link" href="/favorites">
+                <FavoriteBorderIcon aria-hidden="true" />
+                <span>{TEXT.header.favorites}</span>
+                {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
+              </Link>
+            )}
+            <button
               aria-label={TEXT.header.directions}
               className={styles.directionsButton}
               disabled={isGettingDirections}
@@ -307,29 +303,18 @@ const visibleSpecialItems = specialItems
               title={TEXT.header.directions}
               type="button"
             >
-              <MapOutlinedIcon aria-hidden="true" />
-            </Button>
-          </div>
-          <div className="header-account-actions">
-            {isShopkeeper && (
-              <div className="header-search-tools">
-                <Button
-                  type="button"
-                  aria-pressed={isManagingAvailability}
-                  onClick={handleManageItemsClick}
-                  className={`${styles.manageButton} ${isManagingAvailability ? styles.manageButtonActive : styles.manageButtonInactive}`}
-                >
-                  {isManagingAvailability ? TEXT.header.done : TEXT.header.manageItems}
-                </Button>
-              </div>
-            )}
-            {availabilityError && <span role="alert" className="header-error header-availability-error">{availabilityError}</span>}
-            <Button
-              onClick={handleAccountButton}
-              className={`header-action-button ${styles.loginButton}`}
+              <span className={styles.directionsIcon}><MapOutlinedIcon aria-hidden="true" /></span>
+              <span className={styles.directionsLabel}>Find Shop</span>
+            </button>
+            </div>
+            <div className={styles.mobileShortcutRight}>
+            <Link
+              aria-current={pathname === '/about' ? 'page' : undefined}
+              className={`header-mobile-about ${styles.headerMobileAbout}`}
+              href="/about"
             >
-              {isSignedIn ? TEXT.header.logout : TEXT.header.login}
-            </Button>
+              {TEXT.header.aboutUs}
+            </Link>
             <Button
               type="button"
               aria-label={TEXT.header.accountMenu}
@@ -337,10 +322,25 @@ const visibleSpecialItems = specialItems
               aria-haspopup="true"
               aria-expanded={accountMenuAnchor ? 'true' : undefined}
               onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
-              className={`header-account-menu-button ${styles.accountButton}`}
+              className={`header-mobile-menu ${styles.headerMobileMenu}`}
+              title={TEXT.header.accountMenu}
             >
               <MenuIcon />
             </Button>
+            </div>
+          </div>
+          <div className="header-account-actions">
+            {availabilityError && <span role="alert" className="header-error header-availability-error">{availabilityError}</span>}
+            {!isSignedIn ? (
+              <Button
+                onClick={handleAccountButton}
+                className={`header-action-button ${styles.loginButton}`}
+              >
+                {TEXT.header.login}
+              </Button>
+            ) : (
+              <span className={styles.signedInName}>{userName || TEXT.header.customer}</span>
+            )}
             <Menu
               id="account-menu"
               anchorEl={accountMenuAnchor}
@@ -354,6 +354,9 @@ const visibleSpecialItems = specialItems
                 {userEmail && <span>{userEmail}</span>}
                 {userPhone && <span>{userPhone}</span>}
               </div>
+              {isSignedIn && (
+                <MenuItem onClick={openProfileEditor}>Edit Profile</MenuItem>
+              )}
               <MenuItem
                 onClick={() => {
                   setAccountMenuAnchor(null);
@@ -362,6 +365,16 @@ const visibleSpecialItems = specialItems
               >
                 {TEXT.header.orderHistory}
               </MenuItem>
+              {isSignedIn && (
+                <MenuItem
+                  onClick={async () => {
+                    setAccountMenuAnchor(null);
+                    await handleAccountButton();
+                  }}
+                >
+                  {TEXT.header.logout}
+                </MenuItem>
+              )}
               {isAdmin && (
                 <MenuItem
                   onClick={() => {
@@ -373,76 +386,14 @@ const visibleSpecialItems = specialItems
                 </MenuItem>
               )}
               {isShopkeeper && (
-                <div className={styles.shopkeeperSettings}>
-                  <p className={styles.settingsHeading}>{TEXT.header.shopSettings}</p>
-                  <button
-                    aria-pressed={festivalAnimationEnabled}
-                    className={`${styles.festivalAnimationButton} ${festivalAnimationEnabled ? styles.festivalAnimationActive : ''}`}
-                    disabled={isFestivalAnimationLoading || isFestivalAnimationSaving}
-                    onClick={toggleFestivalAnimation}
-                    type="button"
-                  >
-                    {isFestivalAnimationSaving
-                      ? TEXT.header.saving
-                      : festivalAnimationEnabled
-                        ? TEXT.header.festivalAnimationOn
-                        : TEXT.header.festivalAnimationOff}
-                  </button>
-                  {festivalAnimationError && (
-                    <p className={styles.settingsError} role="alert">{festivalAnimationError}</p>
-                  )}
-                  <button
-                    aria-expanded={isEditingSpecialItems}
-                    className={styles.specialManageButton}
-                    onClick={isEditingSpecialItems
-                      ? () => setIsEditingSpecialItems(false)
-                      : openSpecialItemsEditor}
-                    type="button"
-                  >
-                    {isEditingSpecialItems ? TEXT.header.close : TEXT.header.manageSpecialItems}
-                  </button>
-                  {specialItemsError && !isEditingSpecialItems && (
-                    <p className={styles.settingsError} role="alert">{specialItemsError}</p>
-                  )}
-                  {isEditingSpecialItems && (
-                    <section aria-label={TEXT.header.specialEditorAria} className={styles.specialEditor}>
-                      <p className={styles.specialEditorTitle}>{TEXT.header.chooseSpecialItems(MAX_SPECIAL_ITEMS)}</p>
-                      <p className={styles.specialEditorCount}>{TEXT.header.selectedSpecialItems(specialItemsDraft.length, MAX_SPECIAL_ITEMS)}</p>
-                      <div className={styles.specialOptions}>
-                        {PRODUCTS.map((product) => (
-                          <label className={styles.specialOption} key={product.slug}>
-                            <input
-                              checked={specialItemsDraft.includes(product.slug)}
-                              disabled={!specialItemsDraft.includes(product.slug) && specialItemsDraft.length >= MAX_SPECIAL_ITEMS}
-                              onChange={() => toggleSpecialItem(product.slug)}
-                              type="checkbox"
-                            />
-                            {product.title}
-                          </label>
-                        ))}
-                      </div>
-                      {specialItemsError && <p className={styles.settingsError} role="alert">{specialItemsError}</p>}
-                      <div className={styles.specialEditorActions}>
-                        <button
-                          className={styles.specialCancel}
-                          disabled={isSavingSpecialItems}
-                          onClick={() => setIsEditingSpecialItems(false)}
-                          type="button"
-                        >
-                          {TEXT.header.cancel}
-                        </button>
-                        <button
-                          className={styles.specialSave}
-                          disabled={isSavingSpecialItems}
-                          onClick={saveSpecialItems}
-                          type="button"
-                        >
-                          {isSavingSpecialItems ? TEXT.header.saving : TEXT.header.save}
-                        </button>
-                      </div>
-                    </section>
-                  )}
-                </div>
+                <MenuItem
+                  onClick={() => {
+                    setAccountMenuAnchor(null);
+                    router.push('/shopkeeper/settings');
+                  }}
+                >
+                  {TEXT.header.shopSettings}
+                </MenuItem>
               )}
             </Menu>
             {authError && <span role="alert" className="header-error header-session-error">{authError}</span>}
@@ -463,14 +414,17 @@ const visibleSpecialItems = specialItems
             ))}
           </div>
         </div>
-        <input
-          type="text"
-          spellCheck={false}
-          placeholder={TEXT.header.searchPlaceholder}
-          className="search-input header-category-search"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
+        <div className={styles.headerRightActions}>
+          {isShopkeeper && pathname !== '/cart' && !pathname.startsWith('/cart/') && pathname !== '/checkout' && !pathname.startsWith('/checkout/') && (
+            <Button
+              type="button"
+              aria-pressed={isManagingAvailability}
+              onClick={handleManageItemsClick}
+              className={`${styles.manageButton} ${isManagingAvailability ? styles.manageButtonActive : styles.manageButtonInactive}`}
+            >
+              {isManagingAvailability ? TEXT.header.done : TEXT.header.manageItems}
+            </Button>
+          )}
         <Link
           aria-current={pathname === '/about' ? 'page' : undefined}
           className={`snacks ${styles.aboutLink}`}
@@ -479,9 +433,94 @@ const visibleSpecialItems = specialItems
           {TEXT.header.aboutUs}
           <HandshakeOutlinedIcon aria-hidden="true" className={styles.aboutIcon} />
         </Link>
+        <Button
+          type="button"
+          aria-label={TEXT.header.accountMenu}
+          aria-controls={accountMenuAnchor ? 'account-menu' : undefined}
+          aria-haspopup="true"
+          aria-expanded={accountMenuAnchor ? 'true' : undefined}
+          onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
+          className={`header-account-menu-button ${styles.accountButton}`}
+          title={TEXT.header.accountMenu}
+        >
+          <MenuIcon />
+        </Button>
+        </div>
       </div>
     </nav>
-    {isProductDetailsPage && searchTerm.trim() && (
+    {isProfileOpen && (
+      <div className={styles.profileBackdrop} role="presentation">
+        <section aria-labelledby="edit-profile-title" aria-modal="true" className={styles.profileDialog} role="dialog">
+          <header className={styles.profileDialogHeader}>
+            <div>
+              <p className={styles.profileEyebrow}>Account</p>
+              <h2 id="edit-profile-title">Edit Profile</h2>
+            </div>
+            <button
+              aria-label="Close profile editor"
+              className={styles.profileClose}
+              onClick={() => setIsProfileOpen(false)}
+              type="button"
+            >
+              ×
+            </button>
+          </header>
+          <form className={styles.profileForm} onSubmit={saveProfile} noValidate>
+            <label htmlFor="profile-first-name">First name *</label>
+            <input
+              id="profile-first-name"
+              className={styles.profileInput}
+              maxLength={50}
+              onChange={(event) => setProfileFirstName(event.target.value)}
+              value={profileFirstName}
+              required
+            />
+            <label htmlFor="profile-last-name">Last name *</label>
+            <input
+              id="profile-last-name"
+              className={styles.profileInput}
+              maxLength={50}
+              onChange={(event) => setProfileLastName(event.target.value)}
+              value={profileLastName}
+              required
+            />
+            <label htmlFor="profile-email">Email</label>
+            <input
+              id="profile-email"
+              className={styles.profileInput}
+              onChange={(event) => setProfileEmail(event.target.value)}
+              type="email"
+              value={profileEmail}
+            />
+            <label htmlFor="profile-phone">Mobile number *</label>
+            <input
+              id="profile-phone"
+              className={styles.profileInput}
+              inputMode="numeric"
+              maxLength={10}
+              onChange={(event) => setProfilePhone(event.target.value.replace(/\D/g, '').slice(0, 10))}
+              value={profilePhone}
+              required
+            />
+            {profileError && <p className={styles.profileError} role="alert">{profileError}</p>}
+            <div className={styles.profileActions}>
+              <button
+                className={styles.profileCancel}
+                disabled={isSavingProfile}
+                onClick={() => setIsProfileOpen(false)}
+                type="button"
+              >
+                Cancel
+              </button>
+              <button className={styles.profileSave} disabled={isSavingProfile || !profileDirty} type="submit">
+                {isSavingProfile ? 'Saving...' : 'Update profile'}
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    )}
+    {pathname !== '/' && searchTerm.trim() && (
       <SearchProductsModal searchTerm={searchTerm} onClose={closeProductSearch} />
     )}
     </>

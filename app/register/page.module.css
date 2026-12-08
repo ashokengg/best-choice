@@ -72,7 +72,25 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
+}
+
+.requiredFieldLabel,
+.optionalFieldLabel {
+  display: block;
+  margin: 6px 0 -4px;
+  color: #52655a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.optionalFieldLabel {
+  color: #52655a;
+}
+
+.requiredFieldLabel span {
+  color: #d93025;
+  font-size: 1rem;
 }
 
 .input {
@@ -92,6 +110,19 @@
   color: #89948b;
 }
 
+.inputInvalid,
+.inputInvalid:focus {
+  border-color: #d93025;
+  outline: 3px solid rgba(217, 48, 37, 0.12);
+}
+
+.fieldError {
+  margin: -2px 0 2px;
+  color: #d93025;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .input:focus {
   border-color: #5b9c68;
   outline: 3px solid rgba(76, 142, 91, 0.13);
@@ -99,39 +130,22 @@
 }
 
 .passwordField {
+  display: flex;
   position: relative;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.passwordInput {
-  padding-right: 46px;
+.passwordControl {
+  position: relative;
+  width: 100%;
 }
 
-.visibilityButton {
-  position: absolute;
-  top: 50%;
-  right: 11px;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  padding: 0;
-  transform: translateY(-50%);
-  border: 0;
-  background: transparent;
-  color: #64766a;
-  cursor: pointer;
+.passwordField .requiredFieldLabel {
+  margin: 6px 0 -4px;
 }
 
-.visibilityButton svg {
-  width: 20px;
-  height: 20px;
-}
 
-.visibilityButton:hover {
-  color: #294d35;
-}
-
-.visibilityButton:focus-visible,
 .loginLink:focus-visible,
 .successLink:focus-visible {
   border-radius: 5px;
@@ -175,6 +189,19 @@
   color: #a12630;
   font-size: 0.82rem;
   line-height: 1.45;
+}
+
+.requiredNote {
+  margin: 2px 0 -2px;
+  color: #d93025 !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.requiredNote span {
+  margin-right: 4px;
+  color: #d93025 !important;
+  font-size: 1rem;
 }
 
 .submitButton {

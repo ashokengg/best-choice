@@ -3,6 +3,7 @@ import { getAuthenticatedUser } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import Order from "@/models/Order";
 import { ORDER_STATUSES, TEXT } from "@/app/constants";
+import { hasShopkeeperAccess } from "@/lib/adminAccess";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,7 @@ const orderStatuses = [ORDER_STATUSES.orderAccepted, ORDER_STATUSES.preparing, O
 async function shopkeeperAccess() {
   const user = await getAuthenticatedUser();
   if (!user) return { response: NextResponse.json({ error: TEXT.api.loginRequired }, { status: 401 }) };
-  if (user.role !== "shopkeeper") {
+  if (!hasShopkeeperAccess(user)) {
     return { response: NextResponse.json({ error: TEXT.api.shopkeeperRequired }, { status: 403 }) };
   }
   return { user };

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { connectToDatabase } from "@/lib/mongodb";
 import Session from "@/models/Session";
 import User from "@/models/User";
+import { isDefaultAdminEmail } from "@/lib/adminAccess";
 
 export const SESSION_COOKIE = "best-choice-session";
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -38,5 +39,10 @@ export async function getAuthenticatedUser() {
   }).select("userId");
   if (!session) return null;
 
-  return User.findById(session.userId).select("name email phone role");
+  const user = await User.findById(session.userId).select("name email phone role");
+  if (user && isDefaultAdminEmail(user.email) && user.role !== "admin") {
+    user.role = "admin";
+    await User.updateOne({ _id: user._id }, { $set: { role: "admin" } });
+  }
+  return user;
 }

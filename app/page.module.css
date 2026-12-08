@@ -288,7 +288,7 @@
   position: relative;
   display: flex;
   height: auto;
-  aspect-ratio: 1.45;
+  aspect-ratio: 1.58;
   align-items: stretch;
   justify-content: stretch;
   overflow: hidden;
@@ -395,11 +395,12 @@
 }
 
 .card :global(.favorite-button--card) {
-  top: 0;
+  top: 6px;
+  right: 6px;
   width: 34px;
   height: 34px;
-  border: 0;
-  background: transparent;
+  border: 1px solid rgba(48, 91, 60, 0.12);
+  background: rgba(255, 255, 255, 0.92);
   color: #52705c;
   box-shadow: none;
 }

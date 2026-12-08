@@ -256,6 +256,88 @@
   font-size: 0.8rem;
 }
 
+.dialogBackdrop {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(22, 32, 25, 0.48);
+  backdrop-filter: blur(6px);
+}
+
+.dialog {
+  width: min(440px, 100%);
+  padding: 22px;
+  border: 1px solid rgba(48, 91, 60, 0.16);
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #263b2c;
+  box-shadow: 0 24px 70px rgba(22, 32, 25, 0.28);
+}
+
+.dialogEyebrow {
+  margin: 0 0 6px;
+  color: #bf684a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dialog h2 {
+  margin: 0;
+  color: #294d35;
+  font-size: 1.25rem;
+}
+
+.dialog p:not(.dialogEyebrow) {
+  margin: 12px 0 20px;
+  color: #657369;
+  line-height: 1.55;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.dialogCancel,
+.dialogConfirm {
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.dialogCancel {
+  border: 1px solid #dce5da;
+  background: #fff;
+  color: #46564a;
+}
+
+.dialogConfirm {
+  border: 1px solid #2e794b;
+  background: #2e794b;
+  color: #fff;
+}
+
+.dialogConfirm:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.dialogCancel:focus-visible,
+.dialogConfirm:focus-visible {
+  outline: 3px solid rgba(76, 142, 91, 0.35);
+  outline-offset: 2px;
+}
+
 @media (max-width: 600px) {
   .main {
     width: calc(100% - 20px);

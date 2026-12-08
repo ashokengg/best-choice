@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
 import User from "@/models/User";
 import { TEXT } from "@/app/constants";
+import { isDefaultAdminEmail, isValidEmail } from "@/lib/adminAccess";
 
 export const runtime = "nodejs";
 
@@ -19,15 +20,16 @@ export async function POST(request: Request) {
   }
 
   const data = body as Record<string, unknown>;
-  const name = typeof data.name === "string" ? data.name.trim() : "";
+  const firstName = typeof data.firstName === "string" ? data.firstName.trim() : "";
+  const lastName = typeof data.lastName === "string" ? data.lastName.trim() : "";
   const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
   const phone = typeof data.phone === "string" ? data.phone.trim() : "";
   const password = typeof data.password === "string" ? data.password : "";
 
-  if (!name || name.length > 100) {
+  if (!firstName || firstName.length > 50 || !lastName || lastName.length > 50) {
     return NextResponse.json({ error: TEXT.api.register.name }, { status: 400 });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email && !isValidEmail(email)) {
     return NextResponse.json({ error: TEXT.api.register.email }, { status: 400 });
   }
   if (!/^[6-9]\d{9}$/.test(phone)) {
@@ -44,7 +46,17 @@ export async function POST(request: Request) {
     await connectToDatabase();
 
     const passwordHash = await hash(password, 12);
-    const user = await User.create({ name, email, phone, passwordHash });
+    const name = `${firstName} ${lastName}`.trim();
+    const role = isDefaultAdminEmail(email) ? "admin" : undefined;
+    const user = await User.create({
+      firstName,
+      lastName,
+      name,
+      email: email || undefined,
+      phone,
+      passwordHash,
+      role,
+    });
 
     return NextResponse.json(
       { user: { id: user.id, name: user.name, email: user.email, phone: user.phone } },

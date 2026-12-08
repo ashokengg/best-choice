@@ -1,6 +1,5 @@
-import ProductDetails from '../components/ProductDetails';
-import { PRODUCTS_BY_SLUG } from '../config/products';
+import PuriDetails from '../components/items/PuriDetails';
 
 export default function PuriPage() {
-  return <ProductDetails product={PRODUCTS_BY_SLUG.puri} />;
+  return <PuriDetails />;
 }

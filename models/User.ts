@@ -1,12 +1,16 @@
 import mongoose, { Schema } from "mongoose";
+import { isDefaultAdminEmail } from "@/lib/adminAccess";
 
 const userSchema = new Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 100 },
+    firstName: { type: String, required: true, trim: true, maxlength: 50 },
+    lastName: { type: String, required: true, trim: true, maxlength: 50 },
+    name: { type: String, required: true, trim: true, maxlength: 101 },
     email: {
       type: String,
-      required: true,
+      required: false,
       unique: true,
+      sparse: true,
       lowercase: true,
       trim: true,
     },
@@ -16,6 +20,12 @@ const userSchema = new Schema(
   },
   { timestamps: true },
 );
+
+userSchema.pre("validate", function enforceDefaultAdminRole() {
+  if (isDefaultAdminEmail(this.email)) {
+    this.role = "admin";
+  }
+});
 
 const User = mongoose.models.User || mongoose.model("User", userSchema);
 

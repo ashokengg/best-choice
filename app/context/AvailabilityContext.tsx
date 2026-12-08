@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { DEFAULT_AVAILABILITY } from '../config/availability';
 import { TEXT } from '../constants';
+import { hasShopkeeperAccess } from '../../lib/adminAccess';
 
 type AvailabilityContextType = {
   isAvailable: (slug: string) => boolean;
@@ -65,7 +66,7 @@ export function AvailabilityProvider({ children }: { children: React.ReactNode }
         setAvailabilityError(TEXT.availability.loginToManage);
         return;
       }
-      if (response.status === 403 || (response.ok && result.user?.role !== 'shopkeeper')) {
+      if (response.status === 403 || (response.ok && !hasShopkeeperAccess(result.user))) {
         setAvailabilityError(TEXT.availability.accessRequiredToManage);
         return;
       }

@@ -1,6 +1,5 @@
-import ProductDetails from '../components/ProductDetails';
-import { PRODUCTS_BY_SLUG } from '../config/products';
+import BajjiDetails from '../components/items/BajjiDetails';
 
 export default function BajjiPage() {
-  return <ProductDetails product={PRODUCTS_BY_SLUG.bajji} />;
+  return <BajjiDetails />;
 }

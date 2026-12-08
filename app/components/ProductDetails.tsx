@@ -26,7 +26,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         )}
         <p>{TEXT.money.symbol}{product.price}</p>
         <div className={styles.actions}>
-          <button onClick={() => router.push('/')} className={styles.backButton} type="button">
+          <button onClick={() => router.back()} className={styles.backButton} type="button">
             {TEXT.common.back}
           </button>
           <CartQuantityControl item={product} />

@@ -19,7 +19,7 @@ export default function AvailabilityToggle({ slug, title }: { slug: string; titl
       aria-checked={available}
       aria-label={TEXT.availability.label(title)}
       onClick={() => toggleAvailability(slug)}
-      className={`${styles.toggle} ${available ? styles.toggleAvailable : styles.toggleUnavailable}`}
+      className={styles.toggle}
     >
       <span
         aria-hidden="true"

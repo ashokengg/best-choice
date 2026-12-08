@@ -1,6 +1,5 @@
-import ProductDetails from '../components/ProductDetails';
-import { PRODUCTS_BY_SLUG } from '../config/products';
+import BondaDetails from '../components/items/BondaDetails';
 
 export default function BondaPage() {
-  return <ProductDetails product={PRODUCTS_BY_SLUG.bonda} />;
+  return <BondaDetails />;
 }

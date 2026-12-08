@@ -1,13 +1,14 @@
 "use client";
 import { useCart } from "../context/CartContext";
 import { Button } from "@mui/material";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { TEXT } from '../constants';
 import styles from './floatingCheckout.module.css';
 
 export default function FloatingCheckout() {
   const { cartItems, clearCart } = useCart();
   const router = useRouter();
+  const pathname = usePathname();
 
   // calculate total
   const total = cartItems.reduce(
@@ -15,7 +16,14 @@ export default function FloatingCheckout() {
     0
   );
 
-  if (cartItems.length === 0) return null; // hide if cart empty
+  if (cartItems.length === 0) return null;
+
+  const isCartOrCheckout = pathname === '/cart'
+    || pathname.startsWith('/cart/')
+    || pathname === '/checkout'
+    || pathname.startsWith('/checkout/');
+
+  if (isCartOrCheckout) return null;
 
   return (
     <>

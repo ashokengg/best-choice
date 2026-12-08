@@ -11,6 +11,8 @@ import styles from "./layout.module.css";
 import { TEXT } from "./constants";
 import SankrantiAnimation from "./components/SankrantiAnimation";
 import ChatAssistant from "./components/ChatAssistant";
+import FloatingCheckout from "./components/floatingCheckout";
+import { AccountRoleProvider } from "./context/AccountRoleContext";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -28,19 +30,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased ${styles.body}`}
       >
         <AvailabilityProvider>
             <CartProvider>
               <FavoritesProvider>
+                <AccountRoleProvider>
                 <SearchProvider>
                   <SankrantiAnimation />
                   <Header />
+                  <FloatingCheckout />
                   <ChatAssistant />
                   {children}
                 </SearchProvider>
+                </AccountRoleProvider>
               </FavoritesProvider>
             </CartProvider>
         </AvailabilityProvider>

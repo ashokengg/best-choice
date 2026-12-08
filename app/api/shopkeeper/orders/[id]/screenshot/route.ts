@@ -3,6 +3,7 @@ import { getAuthenticatedUser } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import Order from "@/models/Order";
 import { TEXT } from "@/app/constants";
+import { hasShopkeeperAccess } from "@/lib/adminAccess";
 
 export const runtime = "nodejs";
 
@@ -10,7 +11,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   try {
     const user = await getAuthenticatedUser();
     if (!user) return NextResponse.json({ error: TEXT.api.loginRequired }, { status: 401 });
-    if (user.role !== "shopkeeper") {
+    if (!hasShopkeeperAccess(user)) {
       return NextResponse.json({ error: TEXT.api.shopkeeperRequired }, { status: 403 });
     }
 

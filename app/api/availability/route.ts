@@ -5,6 +5,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { getMenuAvailability } from "@/lib/menuAvailability";
 import Availability from "@/models/Availability";
 import { TEXT } from "@/app/constants";
+import { hasShopkeeperAccess } from "@/lib/adminAccess";
 
 export const runtime = "nodejs";
 
@@ -21,10 +22,12 @@ export async function GET() {
 export async function PATCH(request: Request) {
   try {
     const user = await getAuthenticatedUser();
-    if (!user) return NextResponse.json({ error: TEXT.api.shopkeeperLoginRequired }, { status: 401 });
-    if (user.role !== "shopkeeper") {
-      return NextResponse.json({ error: TEXT.api.shopkeeperRequired }, { status: 403 });
-    }
+      if (!user) {
+        return NextResponse.json({ error: TEXT.api.shopkeeperLoginRequired }, { status: 401 });
+      }
+      if (!hasShopkeeperAccess(user)) {
+        return NextResponse.json({ error: TEXT.api.shopkeeperRequired }, { status: 403 });
+      }
 
     let body: unknown;
     try {

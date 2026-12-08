@@ -1,6 +1,5 @@
-import ProductDetails from '../components/ProductDetails';
-import { PRODUCTS_BY_SLUG } from '../config/products';
+import MasalaVadaDetails from '../components/items/MasalaVadaDetails';
 
 export default function MasalaVadaPage() {
-  return <ProductDetails product={PRODUCTS_BY_SLUG['masala-vada']} />;
+  return <MasalaVadaDetails />;
 }

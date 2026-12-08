@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasShopkeeperAccess } from "@/lib/adminAccess";
 import { PRODUCTS } from "@/app/config/products";
 import { DEFAULT_SPECIAL_ITEMS, MAX_SPECIAL_ITEMS } from "@/app/config/specialItems";
 import { getAuthenticatedUser } from "@/lib/auth";
@@ -38,7 +39,7 @@ export async function PUT(request: Request) {
     if (!user) {
       return NextResponse.json({ error: TEXT.api.shopkeeperLoginRequired }, { status: 401 });
     }
-    if (user.role !== "shopkeeper") {
+    if (!hasShopkeeperAccess(user)) {
       return NextResponse.json({ error: TEXT.api.shopkeeperRequired }, { status: 403 });
     }
 

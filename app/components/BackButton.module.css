@@ -1,0 +1,43 @@
+.backButton {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-height: 42px;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(44, 83, 54, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #294d35;
+  box-shadow: 0 6px 18px rgba(37, 68, 45, 0.12);
+  cursor: pointer;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.backButton:hover {
+  background: #eff6ed;
+}
+
+.backButton:focus-visible {
+  outline: 3px solid rgba(40, 115, 72, 0.28);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .backButton {
+    min-height: 40px;
+  }
+
+  .backButton span {
+    display: none;
+  }
+
+  .backButton {
+    width: 42px;
+    justify-content: center;
+    padding: 8px;
+  }
+}

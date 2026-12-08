@@ -1,3 +1,22 @@
+.headerRightActions {
+  display: flex;
+  grid-column: 3;
+  grid-row: 2;
+  min-width: 0;
+  align-items: center;
+  justify-self: end;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.signedInName {
+  margin-left: auto;
+}
+
+.accountButton {
+  flex: 0 0 auto;
+}
+
 .manageButton {
   border-radius: 8px;
   color: #315d42;
@@ -24,27 +43,62 @@
 }
 
 .directionsButton {
-  width: 38px;
+  width: auto;
   height: 38px;
   min-width: 38px !important;
-  padding: 0 !important;
-  border: 1px solid rgba(44, 105, 69, 0.16) !important;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.78) !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: #315d42 !important;
 }
 
 .directionsButton:hover:not(:disabled) {
-  background: #eaf5ec !important;
+  background: transparent !important;
+  color: #234e35 !important;
 }
 
 .directionsButton:disabled {
   opacity: 0.6;
 }
 
-.directionsButton svg {
+.directionsIcon {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(44, 105, 69, 0.14);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(44, 96, 61, 0.08);
+}
+
+.directionsIcon svg {
   width: 21px;
   height: 21px;
+}
+
+.directionsLabel {
+  font-weight: 800;
+}
+
+.signedInName {
+  display: inline-flex;
+  min-width: 82px;
+  max-width: 180px;
+  height: 38px;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 10px;
+  border: 1px solid rgba(44, 105, 69, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: #315d42;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .loginButton {
@@ -168,11 +222,14 @@
   align-items: center;
   justify-content: flex-start;
   flex-wrap: nowrap;
-  gap: 10px;
+  gap: 8px;
+  min-width: max-content;
+  white-space: nowrap;
 }
 
 .specialCategoryGroup :global(.header-category-links) {
-  width: auto;
+  width: max-content;
+  min-width: max-content;
   flex-wrap: nowrap;
   justify-content: flex-start;
 }
@@ -181,7 +238,11 @@
   display: grid;
   width: min(340px, calc(100vw - 48px));
   gap: 8px;
-  padding: 8px 12px 12px;
+  margin: 4px 2px 0;
+  padding: 10px;
+  border: 1px solid rgba(48, 91, 60, 0.1);
+  border-radius: 10px;
+  background: rgba(237, 246, 237, 0.55);
   box-sizing: border-box;
 }
 
@@ -191,6 +252,7 @@
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .settingsError {
@@ -293,7 +355,258 @@
   opacity: 0.65;
 }
 
+.headerHomeLink {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 5px;
+  margin-left: 20px;
+  padding: 6px 9px;
+  border: 1px solid rgba(44, 105, 69, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #315d42;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.headerHomeLink:hover {
+  background: #eaf5ec;
+}
+
+.headerHomeLink:focus-visible {
+  outline: 3px solid rgba(76, 142, 91, 0.35);
+  outline-offset: 2px;
+}
+
+.headerHomeLink svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profileBackdrop {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(22, 32, 25, 0.48);
+  backdrop-filter: blur(6px);
+}
+
+.profileDialog {
+  width: min(440px, 100%);
+  overflow: hidden;
+  border: 1px solid rgba(48, 91, 60, 0.16);
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #263b2c;
+  box-shadow: 0 24px 70px rgba(22, 32, 25, 0.28);
+}
+
+.profileDialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #e8ece4;
+}
+
+.profileEyebrow {
+  margin: 0 0 4px;
+  color: #bf684a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profileDialogHeader h2 {
+  margin: 0;
+  color: #294d35;
+  font-size: 1.2rem;
+}
+
+.profileClose {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #edf4ec;
+  color: #315d42;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+.profileForm {
+  display: grid;
+  gap: 7px;
+  padding: 18px 20px 20px;
+}
+
+.profileForm label {
+  margin-top: 5px;
+  color: #52655a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.profileInput {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #dce5da;
+  border-radius: 9px;
+  outline: none;
+  color: #263b2c;
+  font: inherit;
+}
+
+.profileInput:focus {
+  border-color: #5b9c68;
+  outline: 3px solid rgba(76, 142, 91, 0.13);
+}
+
+.profileError {
+  margin: 4px 0 0;
+  color: #d93025;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.profileActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.profileCancel,
+.profileSave {
+  min-height: 40px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.profileCancel {
+  border: 1px solid #dce5da;
+  background: #fff;
+  color: #46564a;
+}
+
+.profileSave {
+  border: 1px solid #2e794b;
+  background: #2e794b;
+  color: #fff;
+}
+
+.profileSave:disabled,
+.profileCancel:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 700px) {
+  .headerMobileAbout {
+    display: inline-flex;
+  }
+
+  .headerMobileMenu {
+    display: inline-flex;
+  }
+}
+
+.headerMobileAbout,
+.headerMobileMenu {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .headerRightActions {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+}
+
 @media (max-width: 560px) {
+  .mobileShortcutLeft,
+  .mobileShortcutRight {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobileShortcutLeft {
+    justify-content: flex-start;
+  }
+
+  .mobileShortcutRight {
+    justify-content: flex-end;
+  }
+
+  .headerRightActions {
+    display: none;
+  }
+
+  .headerMobileAbout {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    border: 1px solid rgba(44, 105, 69, 0.14);
+    border-radius: 8px;
+    background: #fff;
+    color: #315d42;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .headerMobileMenu {
+    display: inline-flex;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(44, 105, 69, 0.14);
+    border-radius: 8px;
+    background: #fff;
+    color: #315d42;
+  }
+
+  .signedInName {
+    min-width: 72px;
+    max-width: 110px;
+    height: 34px;
+    font-size: 0.72rem;
+  }
+
+  .headerHomeLink {
+    width: 32px;
+    min-width: 32px;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .headerHomeLink span {
+    display: none;
+  }
+
   .aboutLink.aboutLink {
     margin-right: 0;
   }
@@ -309,4 +622,50 @@
   .shopkeeperSettings {
     width: min(340px, calc(100vw - 40px));
   }
+}
+
+.headerHomeLink {
+  min-height: 34px;
+  margin-left: 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(44, 96, 61, 0.08);
+}
+
+.manageButton {
+  min-height: 34px;
+  border-radius: 9px;
+  box-shadow: 0 4px 10px rgba(44, 96, 61, 0.06);
+}
+
+.aboutLink.aboutLink {
+  min-height: 30px;
+  border-radius: 8px;
+  padding: 0 8px;
+  font-size: 0.56rem;
+}
+
+.accountButton {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 5px !important;
+  border: 1px solid rgba(44, 105, 69, 0.16) !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  box-shadow: 0 4px 10px rgba(44, 96, 61, 0.06);
+}
+
+.directionsButton {
+  gap: 7px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.signedInName {
+  border: 1px solid rgba(44, 105, 69, 0.12);
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(44, 96, 61, 0.06);
 }

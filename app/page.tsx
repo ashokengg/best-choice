@@ -1,17 +1,18 @@
 // components/SnackCards.tsx
 'use client';
 
+import { useEffect } from 'react';
 import { ArrowForward } from '@mui/icons-material';
 import { motion, type Variants } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearch } from './components/searchBar';
-import FloatingCheckout from './components/floatingCheckout';
 import AvailabilityToggle from './components/AvailabilityToggle';
 import { MENU_PRODUCTS } from './config/products';
 import FavoriteButton from './components/FavoriteButton';
 import CartQuantityControl from './components/CartQuantityControl';
 import { TEXT } from './constants';
+import { useAccountRole } from './context/AccountRoleContext';
 import styles from './page.module.css';
 import { LocalDiningOutlined, ArrowForwardRounded, FavoriteBorderRounded } from '@mui/icons-material';
 
@@ -37,11 +38,26 @@ const card: Variants = {
 
 export default function SnackCards() {
   const { searchTerm } = useSearch();
+  const { canUseFavorites } = useAccountRole();
   const safeSearch = searchTerm || "";
 
   const filteredItems = items.filter((item) =>
     item.title.toLowerCase().includes(safeSearch.toLowerCase())
   );
+
+  useEffect(() => {
+    if (!safeSearch.trim()) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      document.getElementById('menu')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [safeSearch]);
+
   return (
     <main className={styles.home}>
       <section aria-labelledby="home-title" className={styles.hero}>
@@ -57,10 +73,10 @@ export default function SnackCards() {
               {TEXT.home.exploreMenu}
               <ArrowForwardRounded aria-hidden="true" />
             </a>
-            <Link className={styles.heroSecondary} href="/favorites">
+            {canUseFavorites && <Link className={styles.heroSecondary} href="/favorites">
               <FavoriteBorderRounded aria-hidden="true" />
               {TEXT.home.favoritesLink}
-            </Link>
+            </Link>}
           </div>
         </div>
         <div aria-hidden="true" className={styles.heroArtwork}>
@@ -128,7 +144,6 @@ export default function SnackCards() {
           {filteredItems.length === 0 && (
             <p className={styles.noResults}>No menu items match “{safeSearch}”.</p>
           )}
-          <FloatingCheckout />
         </motion.div>
       </section>
     </main>

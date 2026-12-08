@@ -5,6 +5,7 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import type { Product } from '../config/products';
 import { useFavorites } from '../context/FavoritesContext';
 import { TEXT } from '../constants';
+import { useAccountRole } from '../context/AccountRoleContext';
 
 export default function FavoriteButton({
   slug,
@@ -16,6 +17,9 @@ export default function FavoriteButton({
   className?: string;
 }) {
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { canUseFavorites } = useAccountRole();
+
+  if (!canUseFavorites) return null;
   const favorite = isFavorite(slug);
 
   return (

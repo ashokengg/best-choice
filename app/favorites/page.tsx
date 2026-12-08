@@ -7,9 +7,21 @@ import { useFavorites } from '../context/FavoritesContext';
 import { MENU_PRODUCTS } from '../config/products';
 import CartQuantityControl from '../components/CartQuantityControl';
 import { TEXT } from '../constants';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAccountRole } from '../context/AccountRoleContext';
 
 export default function FavoritesPage() {
+  const router = useRouter();
+  const { canUseFavorites, isLoading } = useAccountRole();
   const { favoriteSlugs } = useFavorites();
+
+  useEffect(() => {
+    if (!isLoading && !canUseFavorites) router.replace('/');
+  }, [isLoading, canUseFavorites, router]);
+
+  if (isLoading) return null;
+  if (!canUseFavorites) return null;
   const favoriteProducts = MENU_PRODUCTS.filter((product) => favoriteSlugs.includes(product.slug));
 
   return (

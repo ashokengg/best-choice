@@ -1,6 +1,5 @@
-import ProductDetails from '../components/ProductDetails';
-import { PRODUCTS_BY_SLUG } from '../config/products';
+import DosaDetails from '../components/items/DosaDetails';
 
 export default function DosaPage() {
-  return <ProductDetails product={PRODUCTS_BY_SLUG.dosa} />;
+  return <DosaDetails />;
 }

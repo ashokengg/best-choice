@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasShopkeeperAccess } from "@/lib/adminAccess";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import FestivalSettings from "@/models/FestivalSettings";
@@ -30,7 +31,7 @@ export async function PATCH(request: Request) {
     if (!user) {
       return NextResponse.json({ error: TEXT.api.shopkeeperLoginRequired }, { status: 401 });
     }
-    if (user.role !== "shopkeeper") {
+    if (!hasShopkeeperAccess(user)) {
       return NextResponse.json({ error: TEXT.api.shopkeeperRequired }, { status: 403 });
     }
 

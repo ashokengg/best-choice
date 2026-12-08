@@ -5,9 +5,11 @@ import Link from 'next/link';
 import CloseRounded from '@mui/icons-material/CloseRounded';
 import SmartToyOutlined from '@mui/icons-material/SmartToyOutlined';
 import SendRounded from '@mui/icons-material/SendRounded';
+import Tooltip from '@mui/material/Tooltip';
 import { MENU_PRODUCTS, PRODUCTS, type Product } from '../config/products';
 import { TEXT } from '../constants';
 import styles from './ChatAssistant.module.css';
+import { useAccountRole } from '../context/AccountRoleContext';
 
 type ChatLink = {
   href: string;
@@ -22,7 +24,7 @@ type ChatMessage = {
   links?: ChatLink[];
 };
 
-function createReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
+function createReply(query: string, allowFavorites = true): Omit<ChatMessage, 'id' | 'role'> {
   const normalized = query.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').trim();
   const product = [...PRODUCTS]
     .sort((a, b) => b.title.length - a.title.length)
@@ -51,7 +53,7 @@ function createReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
     };
   }
 
-  if (/\b(favourite|favorites|favourites|saved)\b/.test(normalized)) {
+  if (allowFavorites && /\b(favourite|favorites|favourites|saved)\b/.test(normalized)) {
     return {
       text: TEXT.chat.favoritesReply,
       links: [{ href: '/favorites', label: TEXT.chat.viewFavorites }],
@@ -95,6 +97,7 @@ function createReply(query: string): Omit<ChatMessage, 'id' | 'role'> {
 }
 
 export default function ChatAssistant() {
+  const { canUseFavorites } = useAccountRole();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -117,7 +120,7 @@ export default function ChatAssistant() {
     setMessages((current) => [
       ...current,
       { id: nextId.current++, role: 'user', text },
-      { id: nextId.current++, role: 'assistant', ...createReply(text) },
+      { id: nextId.current++, role: 'assistant', ...createReply(text, canUseFavorites) },
     ]);
     setInput('');
   };
@@ -204,15 +207,38 @@ export default function ChatAssistant() {
           </form>
         </section>
       )}
-      <button
-        aria-expanded={isOpen}
-        aria-label={isOpen ? TEXT.chat.close : TEXT.chat.open}
-        className={styles.launcher}
-        onClick={() => setIsOpen((open) => !open)}
-        type="button"
+      <Tooltip
+        arrow
+        disableInteractive
+        enterDelay={350}
+        placement="left"
+        slotProps={{
+          tooltip: {
+            sx: {
+              border: '1px solid rgba(40, 115, 72, 0.12)',
+              borderRadius: '8px',
+              backgroundColor: '#fffdf8',
+              boxShadow: '0 8px 24px rgba(33, 54, 38, 0.18)',
+              color: '#294d35',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              padding: '9px 11px',
+            },
+          },
+          arrow: { sx: { color: '#fffdf8' } },
+        }}
+        title={isOpen ? '' : 'May i help you?'}
       >
-        {isOpen ? <CloseRounded /> : <SmartToyOutlined />}
-      </button>
+        <button
+          aria-expanded={isOpen}
+          aria-label={isOpen ? TEXT.chat.close : TEXT.chat.open}
+          className={styles.launcher}
+          onClick={() => setIsOpen((open) => !open)}
+          type="button"
+        >
+          {isOpen ? <CloseRounded /> : <SmartToyOutlined />}
+        </button>
+      </Tooltip>
     </div>
   );
 }
