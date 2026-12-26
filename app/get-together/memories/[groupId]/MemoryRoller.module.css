@@ -1,0 +1,35 @@
+.memoryPage { position: relative; display: flex; min-height: calc(100vh - 96px); flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 64px 20px 24px; background: radial-gradient(ellipse at 50% 12%, rgba(62, 107, 71, .55), transparent 48%), linear-gradient(150deg, #15291d, #263b2a 55%, #111d16); color: #fbf8ee; }
+.backLink { position: absolute; top: 22px; left: 24px; color: #e5efe1; font-size: .78rem; font-weight: 750; text-decoration: none; }
+.memoryHeader { text-align: center; }
+.memoryHeader p { margin: 0 0 6px; color: #c1d6b9; font-size: .68rem; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+.memoryHeader h1 { margin: 0; color: #fffdf5; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.04em; }
+.memoryHeader span { display: block; margin-top: 8px; color: #c1cdbf; font-size: .82rem; }
+.memorySlide { display: flex; width: min(760px, 100%); min-height: 320px; flex-direction: column; align-items: center; justify-content: center; margin: 26px 0 18px; padding: 22px; animation: reveal .65s ease both; text-align: center; }
+.memoryPhoto, .memoryInitial { width: 150px; height: 150px; border: 5px solid rgba(255, 255, 255, .85); border-radius: 50%; background: #f2e8cf; box-shadow: 0 14px 44px rgba(0, 0, 0, .26); object-fit: cover; }
+.memoryInitial { display: grid; place-items: center; color: #28553a; font-size: 3.4rem; font-weight: 800; }
+.sequenceLabel { margin: 20px 0 4px; color: #bcd0b7; font-size: .65rem; font-weight: 850; letter-spacing: .15em; }
+.memorySlide h2, .emptyMemory h2 { margin: 0; color: #fffdf4; font-size: clamp(1.45rem, 4vw, 2.15rem); }
+.memoryDescription { max-width: 650px; min-height: 78px; margin: 16px 0 0; color: #e2e8dd; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1rem, 2.6vw, 1.38rem); line-height: 1.65; }
+.cursor { margin-left: 3px; color: #e4bc70; animation: blink .9s steps(2, start) infinite; }
+.closingMessage { max-width: 680px; margin: 0 0 20px; color: #f1e7c8; font-family: Georgia, 'Times New Roman', serif; font-size: .96rem; line-height: 1.7; text-align: center; }
+.memoryControls { display: flex; max-width: 760px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.memoryControls button { min-height: 37px; padding: 0 12px; border: 1px solid rgba(235, 242, 231, .22); border-radius: 999px; background: rgba(245, 250, 243, .09); color: #f6f8f0; cursor: pointer; font: inherit; font-size: .7rem; font-weight: 750; }
+.memoryControls .primaryControl { border-color: #e8cc8d; background: #e8cc8d; color: #253b2a; }
+.supportPanel { width: min(620px, 100%); margin-top: 25px; padding: 14px; border: 1px solid rgba(235, 242, 231, .15); border-radius: 14px; background: rgba(247, 249, 241, .055); }
+.supportPanel h2 { margin: 0; color: #edf2e8; font-size: .9rem; }
+.supportPanel > p { margin: 6px 0 12px; color: #bfccbc; font-size: .69rem; line-height: 1.5; }
+.supportOptions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.supportOptions button, .customTip { min-height: 32px; padding: 0 10px; border: 1px solid rgba(235, 242, 231, .17); border-radius: 999px; background: rgba(245, 250, 243, .07); color: #cad6c7; font: inherit; font-size: .68rem; }
+.supportOptions button:disabled { cursor: not-allowed; opacity: .55; }
+.customTip { display: inline-flex; align-items: center; gap: 5px; }
+.customTip input { width: 58px; border: 0; border-bottom: 1px solid rgba(235, 242, 231, .28); background: transparent; color: #cad6c7; font: inherit; }
+.supportOptions .skipSupport { background: transparent; color: #eff3e9; cursor: pointer; }
+.memoryFooter { margin: 24px 0 0; color: #aebdab; font-size: .68rem; }
+.emptyMemory, .memoryError { max-width: 520px; margin: 40px 0; text-align: center; }
+.emptyMemory p, .memoryError p { color: #c7d1c4; font-size: .85rem; line-height: 1.6; }
+.memoryError h1 { color: #fffdf5; }
+.loading { color: #e7eedf; }
+@keyframes reveal { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .memorySlide { animation: none; } .cursor { animation: none; } }
+@media (max-width: 520px) { .memoryPage { min-height: calc(100vh - 72px); padding: 58px 14px 20px; } .memorySlide { min-height: 280px; padding: 12px; } .memoryPhoto, .memoryInitial { width: 124px; height: 124px; } }

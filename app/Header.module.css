@@ -17,36 +17,45 @@
   flex: 0 0 auto;
 }
 
-.manageButton {
-  border-radius: 8px;
+.manageButton.manageButton {
+  border-radius: 9px;
   color: #315d42;
-  font-weight: bold;
+  font-size: 0.72rem !important;
+  font-weight: 800;
   white-space: nowrap;
+  text-transform: none;
+  min-height: 32px;
+  padding: 0 10px;
+  box-shadow: none;
 }
 
-.manageButtonInactive {
+.manageButton.manageButtonInactive {
   border: 1px solid rgba(44, 105, 69, 0.16);
   background: rgba(255, 255, 255, 0.8);
 }
 
-.manageButtonInactive:hover {
+.manageButton.manageButtonInactive:hover {
   background: #eaf5ec;
 }
 
-.manageButtonActive {
+.manageButton.manageButtonActive {
   background: #285d3d;
   color: white;
 }
 
-.manageButtonActive:hover {
+.manageButton.manageButtonActive:hover {
   background: #1d4d31;
 }
 
 .directionsButton {
+  display: inline-flex;
   width: auto;
   height: 38px;
   min-width: 38px !important;
-  padding: 4px 2px !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 6px !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -80,6 +89,8 @@
 }
 
 .directionsLabel {
+  line-height: 1;
+  white-space: nowrap;
   font-weight: 800;
 }
 
@@ -130,8 +141,9 @@
 }
 
 .aboutIcon {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
+  flex: none;
 }
 
 .aboutLink.aboutLink:hover,
@@ -358,6 +370,9 @@
 .headerHomeLink {
   display: inline-flex;
   min-height: 32px;
+  min-width: 0;
+  line-height: 1;
+  text-transform: none;
   align-items: center;
   gap: 5px;
   margin-left: 20px;
@@ -540,6 +555,13 @@
 }
 
 @media (max-width: 560px) {
+  .directionsButton {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    margin-top: 4px;
+  }
+
   .mobileShortcutLeft,
   .mobileShortcutRight {
     display: flex;
@@ -556,7 +578,7 @@
   }
 
   .headerRightActions {
-    display: none;
+    display: flex;
   }
 
   .headerMobileAbout {
@@ -653,7 +675,14 @@
   border: 1px solid rgba(44, 105, 69, 0.16) !important;
   border-radius: 8px !important;
   background: #fff !important;
+  color: #315d42 !important;
   box-shadow: 0 4px 10px rgba(44, 96, 61, 0.06);
+}
+
+.accountButton svg {
+  color: inherit !important;
+  width: 20px;
+  height: 20px;
 }
 
 .directionsButton {
@@ -668,4 +697,347 @@
   border: 1px solid rgba(44, 105, 69, 0.12);
   background: #fff;
   box-shadow: 0 4px 10px rgba(44, 96, 61, 0.06);
+}
+.getTogetherToggle {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid rgba(44, 105, 69, 0.2);
+  border-radius: 999px;
+  background: #fff;
+  color: #315d42;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.getTogetherToggle:hover {
+  background: #edf6ed;
+}
+
+.getTogetherToggle:focus-visible {
+  outline: 3px solid rgba(76, 142, 91, 0.35);
+  outline-offset: 2px;
+}
+
+.getTogetherToggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.getTogetherSwitch {
+  display: inline-flex;
+  width: 26px;
+  height: 16px;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: #c8d4c8;
+  box-sizing: border-box;
+  transition: background-color 160ms ease;
+}
+
+.getTogetherSwitch > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(24, 48, 31, 0.22);
+  transition: transform 160ms ease;
+}
+
+.getTogetherToggleActive {
+  border-color: #286f43;
+  background: #e8f4e8;
+}
+
+.getTogetherToggleActive .getTogetherSwitch {
+  background: #2f7b49;
+}
+
+.getTogetherToggleActive .getTogetherSwitch > span {
+  transform: translateX(10px);
+}
+
+/* ==========================================================================
+   Responsive header module rules (scoped). Global header layout lives at the
+   end of globals.css; this file only styles the module-owned controls.
+   ========================================================================== */
+
+.headerRightActions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.headerMobileMenu {
+  display: none;
+}
+
+.mobileSearchButton,
+.mobileMoreButton {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(44, 105, 69, 0.16);
+  border-radius: 10px;
+  background: #fff;
+  color: #315d42;
+  cursor: pointer;
+}
+
+.mobileSearchButton svg,
+.mobileMoreButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ribbon {
+  display: none;
+}
+
+/* Header controls that need own visibility rules at each breakpoint are
+   owned by globals.css (.searchRowIcon, .searchCloseButton,
+   .header-icon-button) using the class names above. */
+
+.headerHomeLink {
+  margin-left: 6px;
+}
+
+.signedInName {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 140px;
+  height: 36px;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 10px;
+  border: 1px solid rgba(44, 105, 69, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  color: #315d42;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Phone: the name pill would squeeze the top row; the account menu already
+   shows the full name, so the pill hides on small screens. */
+@media (max-width: 560px) {
+  .signedInName {
+    display: none;
+  }
+}
+
+.loginButton {
+  border-radius: 10px !important;
+  white-space: nowrap;
+}
+
+.directionsButton.directionsButton {
+  display: inline-flex;
+  width: auto;
+  height: 36px;
+  min-width: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #315d42 !important;
+  box-shadow: none !important;
+  flex: 0 0 auto;
+}
+
+.directionsIcon {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid rgba(44, 105, 69, 0.14);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(44, 96, 61, 0.06);
+}
+
+.directionsIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.directionsLabel {
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.manageButton {
+  min-height: 32px;
+  border-radius: 9px;
+  font-size: 0.72rem !important;
+  white-space: nowrap;
+}
+
+.getTogetherToggle.getTogetherToggle {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid rgba(44, 105, 69, 0.2);
+  border-radius: 999px;
+  background: #fff;
+  color: #315d42;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.getTogetherToggle.getTogetherToggle:hover {
+  background: #edf6ed;
+}
+
+.getTogetherToggle.getTogetherToggle svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.getTogetherToggle.getTogetherToggleActive {
+  border-color: #286f43;
+  background: #e8f4e8;
+}
+
+.aboutLink.aboutLink {
+  display: inline-flex;
+  width: max-content;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 1px solid #24643e;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #318653, #21633e);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 750;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Desktop search / directions layout inside the header grid */
+@media (min-width: 901px) {
+  .directionsButton {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
+/* Tablet: search becomes an icon; Find Shop loses its label */
+@media (max-width: 900px) {
+  .directionsButton {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    height: 34px;
+    width: 34px;
+    min-width: 34px;
+  }
+
+  .directionsIcon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .directionsLabel {
+    display: none;
+  }
+
+  .headerRightActions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+/* Phone */
+@media (max-width: 560px) {
+  .headerHomeLink {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    justify-content: center;
+    margin-left: 2px;
+    padding: 0;
+  }
+
+  .headerHomeLink span {
+    display: none;
+  }
+
+  .signedInName {
+    max-width: 86px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+  }
+
+  .getTogetherToggle {
+    padding: 0 9px;
+    font-size: 0.66rem;
+  }
+
+  .aboutLink.aboutLink {
+    min-height: 30px;
+  }
+}
+
+/* Compact phones: keep toggle text, drop only the switch label */
+@media (max-width: 400px) {
+  .getTogetherToggle.getTogetherToggle {
+    padding: 0 8px;
+    font-size: 0.68rem;
+  }
+
+  .headerHomeLink {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+  .signedInName {
+    max-width: 72px;
+    height: 32px;
+    font-size: 0.68rem;
+  }
+
+  .mobileSearchButton,
+  .mobileMoreButton {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+  }
 }

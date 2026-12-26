@@ -1,0 +1,776 @@
+﻿node : FAIL app/components/FavoriteButton.test.tsx (12.5 s)
+    + CategoryInfo          : NotSpecified: (FAIL app/compon...st.tsx (12.5 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ΓùÅ Console
+
+    console.error
+      An update to AccountRoleProvider inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 34 |[39m         }
+     [90m 35 |[39m         [36mconst[39m accountRole [33m=[39m 
+result[33m.[39muser[33m?[39m[33m.[39mrole[33m;[39m
+    [31m[1m>[22m[39m[90m 36 |[39m         setRole(
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 37 |[39m           accountRole [33m===[39m [32m'shopkeeper'[39m
+     [90m 38 |[39m           [33m||[39m (accountRole [33m===[39m [32m'admin'[39m [33m&&[39m 
+isDefaultAdminEmail(result[33m.[39muser[33m?[39m[33m.[39memail))
+     [90m 39 |[39m             [33m?[39m accountRole [33m===[39m [32m'shopkeeper'[39m [33m?[39m 
+[32m'shopkeeper'[39m [33m:[39m [32m'admin'[39m[0m
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setRole (app/context/AccountRoleContext.tsx:36:9)
+
+    console.error
+      An update to AccountRoleProvider inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 45 |[39m       })
+     [90m 46 |[39m       [33m.[39m[36mfinally[39m(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 47 |[39m         [36mif[39m (active) setIsLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m                     [31m[1m^[22m[39m
+     [90m 48 |[39m       })[33m;[39m
+     [90m 49 |[39m     [36mreturn[39m () [33m=>[39m { active [33m=[39m [36mfalse[39m[33m;[39m }[33m;[39m
+     [90m 50 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setIsLoading (app/context/AccountRoleContext.tsx:47:21)
+
+  ΓùÅ FavoriteButton ΓÇ║ renders for customers and toggles favorite state
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received object: {}
+
+    [0m [90m 36 |[39m
+     [90m 37 |[39m     [36mconst[39m button [33m=[39m wrapper[33m.[39mfind([32m"button"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 38 |[39m     expect(button)[33m.[39mtoHaveLength([35m1[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 39 |[39m     
+expect(button[33m.[39mprop([32m"aria-pressed"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 40 |[39m     expect(button[33m.[39mprop([32m"aria-label"[39m))[33m.[39mtoBe(
+     [90m 41 |[39m       [32m`${TEXT.favorites.add} Dosa ${TEXT.favorites.to} 
+${TEXT.favorites.collection}`[39m[33m,[39m[0m
+
+      at Object.toHaveLength (app/components/FavoriteButton.test.tsx:38:20)
+
+PASS app/checkout/page.test.tsx
+  ΓùÅ Console
+
+    console.error
+      Could not check signed-in account. Error: Account failure
+          at C:\Users\KADIMI ASHOK\Next_JS\Best_choice\best-choice\app\checkout\page.tsx:54:17
+
+    [0m [90m 62 |[39m       })
+     [90m 63 |[39m       [33m.[39m[36mcatch[39m((error[33m:[39m unknown) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 64 |[39m         console[33m.[39merror([32m'Could not check signed-in 
+account.'[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 65 |[39m         [36mif[39m (active) setAccountError(error [36minstanceof[39m [33mError[39m 
+[33m?[39m error[33m.[39mmessage [33m:[39m [33mTEXT[39m[33m.[39mcheckout[33m.[39maccountError)[33m;[39m
+     [90m 66 |[39m       })[33m;[39m
+     [90m 67 |[39m     [36mreturn[39m () [33m=>[39m { active [33m=[39m [36mfalse[39m[33m;[39m 
+}[33m;[39m[0m
+
+      at error (app/checkout/page.tsx:64:17)
+
+FAIL app/shopkeeper/settings/page.test.tsx
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ shows a loading state then loads settings
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 39 |[39m     expect(collectText(wrapper))[33m.[39mtoContain([32m"Shop Settings"[39m)[33m;[39m
+     [90m 40 |[39m     expect(collectText(wrapper))[33m.[39mtoContain([32m"On"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 41 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"dosa"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                                         [31m[1m^[22m[39m
+     [90m 42 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"puri"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 43 |[39m     expect(
+     [90m 44 |[39m       wrapper[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at Object.prop (app/shopkeeper/settings/page.test.tsx:41:41)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ toggles special item selection and enforces the limit
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 132 |[39m     })[33m;[39m
+     [90m 133 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+    [31m[1m>[22m[39m[90m 134 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"dosa"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m     |[39m                                         [31m[1m^[22m[39m
+     [90m 135 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"upma"[39m)[33m.[39mprop([32m"disabled"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 136 |[39m
+     [90m 137 |[39m     act(() [33m=>[39m {[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at Object.prop (app/shopkeeper/settings/page.test.tsx:134:41)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ resets changes back to the saved baseline
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 153 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+     [90m 154 |[39m     act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 155 |[39m       (checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"onChange"[39m) [36mas[39m () [33m=>[39m [36mvoid[39m)()[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 156 |[39m     })[33m;[39m
+     [90m 157 |[39m     wrapper[33m.[39mupdate()[33m;[39m
+     [90m 158 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at prop (app/shopkeeper/settings/page.test.tsx:155:38)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (app/shopkeeper/settings/page.test.tsx:154:8)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ shows save errors
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 188 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+     [90m 189 |[39m     act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 190 |[39m       (checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"onChange"[39m) [36mas[39m () [33m=>[39m [36mvoid[39m)()[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 191 |[39m     })[33m;[39m
+     [90m 192 |[39m     wrapper[33m.[39mupdate()[33m;[39m
+     [90m 193 |[39m     [36mawait[39m act([36masync[39m () [33m=>[39m {[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at prop (app/shopkeeper/settings/page.test.tsx:190:38)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (app/shopkeeper/settings/page.test.tsx:189:8)
+
+PASS app/admin/page.test.tsx
+FAIL app/register/page.test.tsx (42.033 s)
+  ΓùÅ app/register page ΓÇ║ keeps the submit button disabled until required fields are filled
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: null
+
+    [0m [90m 153 |[39m     fillField(wrapper[33m,[39m [32m"register-mobile"[39m[33m,[39m 
+[32m"9876543210"[39m)[33m;[39m
+     [90m 154 |[39m     fillField(wrapper[33m,[39m [32m"register-password"[39m[33m,[39m 
+[32m"Password1!"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 155 |[39m     expect(wrapper[33m.[39mfind([32m'button[type="submit"]'[39m)[33m.[39
+mprop([32m"disabled"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                                    [31m[1m^[22m[39m
+     [90m 156 |[39m   })[33m;[39m
+     [90m 157 |[39m
+     [90m 158 |[39m   it([32m"provides a findButton helper"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (app/register/page.test.tsx:155:68)
+
+PASS app/Header.test.tsx (59.077 s)
+FAIL app/shopkeeper/orders/page.test.tsx
+  ΓùÅ Test suite failed to run
+
+    Cannot find module '../../testUtils' from 'app/shopkeeper/orders/page.test.tsx'
+
+    [0m [90m 3 |[39m [36mimport[39m [33mShopkeeperOrdersPage[39m [36mfrom[39m [32m"./page"[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { [33mORDER_STATUSES[39m[33m,[39m [33mTEXT[39m } [36mfrom[39m 
+[32m"../../constants"[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m { collectText[33m,[39m flush[33m,[39m 
+findButton[33m,[39m mockFetch } [36mfrom[39m [32m"../../testUtils"[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m [36mconst[39m order [33m=[39m {
+     [90m 8 |[39m   id[33m:[39m [32m"order-1"[39m[33m,[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (app/shopkeeper/orders/page.test.tsx:5:1)
+
+PASS app/forgot-password/ResetPasswordForm.test.tsx
+FAIL app/login/page.test.tsx (10.209 s)
+  ΓùÅ app/login page ΓÇ║ disables submit until both fields are filled
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: null
+
+    [0m [90m 63 |[39m     
+expect(submitButton[33m.[39mprop([32m"disabled"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 64 |[39m     fill(wrapper[33m,[39m [32m"user@example.com"[39m[33m,[39m [32m"pw"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 65 |[39m     expect(wrapper[33m.[39mfind([32m'button[type="submit"]'[39m)[33m.[39m
+prop([32m"disabled"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                                    [31m[1m^[22m[39m
+     [90m 66 |[39m   })[33m;[39m
+     [90m 67 |[39m
+     [90m 68 |[39m   it([32m"rejects invalid identifiers before calling the API"[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.toBe (app/login/page.test.tsx:65:68)
+
+  ΓùÅ app/login page ΓÇ║ honours the safe next redirect /shopkeeper/orders
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "/shopkeeper/orders"
+    Received: "/"
+
+    Number of calls: 1
+
+    [0m [90m 112 |[39m       fill(wrapper[33m,[39m [32m"user@example.com"[39m[33m,[39m 
+[32m"pw"[39m)[33m;[39m
+     [90m 113 |[39m       [36mawait[39m submit(wrapper)[33m;[39m
+    [31m[1m>[22m[39m[90m 114 |[39m       
+expect(router[33m.[39mpush)[33m.[39mtoHaveBeenCalledWith(next)[33m;[39m
+     [90m     |[39m                           [31m[1m^[22m[39m
+     [90m 115 |[39m     }[33m,[39m
+     [90m 116 |[39m   )[33m;[39m
+     [90m 117 |[39m[0m
+
+      at toHaveBeenCalledWith (app/login/page.test.tsx:114:27)
+
+  ΓùÅ app/login page ΓÇ║ honours the safe next redirect /admin
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "/admin"
+    Received: "/"
+
+    Number of calls: 1
+
+    [0m [90m 112 |[39m       fill(wrapper[33m,[39m [32m"user@example.com"[39m[33m,[39m 
+[32m"pw"[39m)[33m;[39m
+     [90m 113 |[39m       [36mawait[39m submit(wrapper)[33m;[39m
+    [31m[1m>[22m[39m[90m 114 |[39m       
+expect(router[33m.[39mpush)[33m.[39mtoHaveBeenCalledWith(next)[33m;[39m
+     [90m     |[39m                           [31m[1m^[22m[39m
+     [90m 115 |[39m     }[33m,[39m
+     [90m 116 |[39m   )[33m;[39m
+     [90m 117 |[39m[0m
+
+      at toHaveBeenCalledWith (app/login/page.test.tsx:114:27)
+
+PASS app/orders/page.test.tsx
+PASS app/favorites/page.test.tsx
+FAIL app/layout.test.tsx
+  ΓùÅ Console
+
+    console.error
+      In HTML, <html> cannot be a child of <div>.
+      This will cause a hydration error.
+
+    [0m [90m 33 |[39m
+     [90m 34 |[39m   it([32m"wraps children in all application providers and chrome"[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mconst[39m wrapper [33m=[39m mount(
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 36 |[39m       [33m<[39m[33mRootLayout[39m[33m>[39m
+     [90m 37 |[39m         [33m<[39m[33mmain[39m 
+data[33m-[39mtestid[33m=[39m[32m"content"[39m[33m>[39m[33mPage[39m 
+content[33m<[39m[33m/[39m[33mmain[39m[33m>[39m
+     [90m 38 |[39m       [33m<[39m[33m/[39m[33mRootLayout[39m[33m>[39m[33m,[39m[0m
+
+      at validateDOMNesting (node_modules/react-dom/cjs/react-dom-client.development.js:2776:19)
+      at resolveSingletonInstance (node_modules/react-dom/cjs/react-dom-client.development.js:25101:9)
+      at completeWork (node_modules/react-dom/cjs/react-dom-client.development.js:12979:29)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at completeUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:19320:19)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:19193:11)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:19004:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:18985:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:18015:11)
+      at performWorkOnRootViaSchedulerTask (node_modules/react-dom/cjs/react-dom-client.development.js:20665:7)
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at Object.wrapAct [as render] (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:353:24)
+      at new render (node_modules/enzyme/src/ReactWrapper.js:115:16)
+      at mount (node_modules/enzyme/src/mount.js:10:10)
+      at Object.<anonymous> (app/layout.test.tsx:35:26)
+
+    console.error
+      An update to Header inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 112 |[39m         }
+     [90m 113 |[39m         [36mif[39m (active) {
+    [31m[1m>[22m[39m[90m 114 |[39m           setSpecialItems(result[33m.[39mitems)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 115 |[39m           setSpecialItemsError([32m''[39m)[33m;[39m
+     [90m 116 |[39m         }
+     [90m 117 |[39m       })[0m
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setSpecialItems (app/Header.tsx:114:11)
+
+    console.error
+      An update to Header inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 113 |[39m         [36mif[39m (active) {
+     [90m 114 |[39m           setSpecialItems(result[33m.[39mitems)[33m;[39m
+    [31m[1m>[22m[39m[90m 115 |[39m           setSpecialItemsError([32m''[39m)[33m;[39m
+     [90m     |[39m           [31m[1m^[22m[39m
+     [90m 116 |[39m         }
+     [90m 117 |[39m       })
+     [90m 118 |[39m       [33m.[39m[36mcatch[39m((error[33m:[39m unknown) [33m=>[39m {[0m
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setSpecialItemsError (app/Header.tsx:115:11)
+
+    console.error
+      An update to AvailabilityProvider inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 27 |[39m         [36mconst[39m result [33m=[39m [36mawait[39m 
+response[33m.[39mjson()[33m;[39m
+     [90m 28 |[39m         [36mif[39m ([33m![39mresponse[33m.[39mok) [36mreturn[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 29 |[39m         [36mif[39m (active) setAvailability({ 
+[33m...[39m[33mDEFAULT_AVAILABILITY[39m[33m,[39m [33m...[39mresult[33m.[39mavailability })[33m;[39m
+     [90m    |[39m                     [31m[1m^[22m[39m
+     [90m 30 |[39m       })
+     [90m 31 |[39m       [33m.[39m[36mcatch[39m(() [33m=>[39m {
+     [90m 32 |[39m         console[33m.[39mwarn([32m'Could not reach the availability API; using default 
+availability.'[39m)[33m;[39m[0m
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setAvailability (app/context/AvailabilityContext.tsx:29:21)
+
+    console.error
+      An update to AccountRoleProvider inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 45 |[39m       })
+     [90m 46 |[39m       [33m.[39m[36mfinally[39m(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 47 |[39m         [36mif[39m (active) setIsLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m                     [31m[1m^[22m[39m
+     [90m 48 |[39m       })[33m;[39m
+     [90m 49 |[39m     [36mreturn[39m () [33m=>[39m { active [33m=[39m [36mfalse[39m[33m;[39m }[33m;[39m
+     [90m 50 |[39m   }[33m,[39m [])[33m;[39m[0m
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setIsLoading (app/context/AccountRoleContext.tsx:47:21)
+
+  ΓùÅ app/layout ΓÇ║ wraps children in all application providers and chrome
+
+    Enzyme Internal Error: unknown node with tag 27
+
+    [0m [90m 33 |[39m
+     [90m 34 |[39m   it([32m"wraps children in all application providers and chrome"[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mconst[39m wrapper [33m=[39m mount(
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 36 |[39m       [33m<[39m[33mRootLayout[39m[33m>[39m
+     [90m 37 |[39m         [33m<[39m[33mmain[39m 
+data[33m-[39mtestid[33m=[39m[32m"content"[39m[33m>[39m[33mPage[39m 
+content[33m<[39m[33m/[39m[33mmain[39m[33m>[39m
+     [90m 38 |[39m       [33m<[39m[33m/[39m[33mRootLayout[39m[33m>[39m[33m,[39m[0m
+
+      at toTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:216:19)
+      at toTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:228:16)
+      at childrenToTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:139:27)
+      at toTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:228:16)
+      at childrenToTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:129:27)
+      at Object.toTree [as getNode] 
+(node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:395:105)
+      at new getNode (node_modules/enzyme/src/ReactWrapper.js:117:44)
+      at mount (node_modules/enzyme/src/mount.js:10:10)
+      at Object.<anonymous> (app/layout.test.tsx:35:26)
+
+PASS app/vada/page.test.tsx
+PASS app/[slug]/page.test.tsx
+PASS app/about/page.test.tsx
+PASS app/item-pages.test.tsx
+PASS app/forgot-password/page.test.tsx
+PASS app/cart/page.test.tsx
+PASS app/page.test.tsx
+PASS app/components/VadaProduct.test.tsx
+PASS app/components/items/ItemDetails.test.tsx
+PASS app/components/ProductDetails.test.tsx
+PASS app/components/floatingCheckout.test.tsx
+PASS app/components/SearchProductsModal.test.tsx
+(node:13448) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in 
+Mongoose 10. Use `Document.prototype.validate()` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS models/User.test.ts (5.696 s)
+PASS app/components/otpPopup.test.tsx
+PASS app/config/config.test.ts
+PASS app/components/CartQuantityControl.test.tsx
+PASS app/components/BackButton.test.tsx
+PASS app/components/ChatAssistant.test.tsx
+PASS app/components/AvailabilityToggle.test.tsx
+PASS app/components/searchBar.test.tsx
+PASS app/context/AvailabilityContext.test.tsx
+PASS app/api/admin/users/route.test.ts
+PASS lib/passwordResetEmail.test.ts
+PASS app/components/items/ItemDetailsWrappers.test.tsx
+PASS models/SpecialItems.test.ts
+(node:13448) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in 
+Mongoose 10. Use `Document.prototype.validate()` instead.
+PASS models/Session.test.ts
+PASS models/Availability.test.ts
+(node:13448) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in 
+Mongoose 10. Use `Document.prototype.validate()` instead.
+PASS models/PasswordResetToken.test.ts
+PASS app/api/auth/forgot-password/route.test.ts
+(node:13448) [MONGOOSE] Warning: Mongoose: `Document.prototype.validateSync()` is deprecated and will be removed in 
+Mongoose 10. Use `Document.prototype.validate()` instead.
+PASS models/Order.test.ts
+PASS app/api/auth/logout/route.test.ts
+PASS app/api/availability/route.test.ts
+PASS app/context/AccountRoleContext.test.tsx
+PASS models/FestivalSettings.test.ts
+PASS app/context/FavoritesContext.test.tsx
+PASS app/components/SankrantiAnimation.test.tsx
+PASS app/api/orders/route.test.ts
+PASS app/api/auth/profile/route.test.ts
+PASS app/api/shopkeeper/orders/route.test.ts
+PASS lib/mongodb.test.ts
+PASS app/api/special-items/route.test.ts
+PASS app/api/auth/me/route.test.ts
+PASS app/api/festival-animation/route.test.ts
+PASS app/constants.test.ts
+PASS app/context/CartContext.test.tsx
+PASS app/api/auth/login/route.test.ts
+PASS app/api/auth/register/route.test.ts
+PASS app/api/auth/reset-password/route.test.ts
+PASS app/api/shopkeeper/orders/[id]/screenshot/route.test.ts
+PASS lib/auth.test.ts
+PASS lib/menuAvailability.test.ts
+PASS lib/adminAccess.test.ts
+PASS lib/developmentAvailability.test.ts
+
+Summary of all failing tests
+FAIL app/components/FavoriteButton.test.tsx (12.5 s)
+  ΓùÅ FavoriteButton ΓÇ║ renders for customers and toggles favorite state
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received object: {}
+
+    [0m [90m 36 |[39m
+     [90m 37 |[39m     [36mconst[39m button [33m=[39m wrapper[33m.[39mfind([32m"button"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 38 |[39m     expect(button)[33m.[39mtoHaveLength([35m1[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 39 |[39m     
+expect(button[33m.[39mprop([32m"aria-pressed"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 40 |[39m     expect(button[33m.[39mprop([32m"aria-label"[39m))[33m.[39mtoBe(
+     [90m 41 |[39m       [32m`${TEXT.favorites.add} Dosa ${TEXT.favorites.to} 
+${TEXT.favorites.collection}`[39m[33m,[39m[0m
+
+      at Object.toHaveLength (app/components/FavoriteButton.test.tsx:38:20)
+
+FAIL app/shopkeeper/settings/page.test.tsx
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ shows a loading state then loads settings
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 39 |[39m     expect(collectText(wrapper))[33m.[39mtoContain([32m"Shop Settings"[39m)[33m;[39m
+     [90m 40 |[39m     expect(collectText(wrapper))[33m.[39mtoContain([32m"On"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 41 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"dosa"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                                         [31m[1m^[22m[39m
+     [90m 42 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"puri"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 43 |[39m     expect(
+     [90m 44 |[39m       wrapper[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at Object.prop (app/shopkeeper/settings/page.test.tsx:41:41)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ toggles special item selection and enforces the limit
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 132 |[39m     })[33m;[39m
+     [90m 133 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+    [31m[1m>[22m[39m[90m 134 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"dosa"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m     |[39m                                         [31m[1m^[22m[39m
+     [90m 135 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"upma"[39m)[33m.[39mprop([32m"disabled"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 136 |[39m
+     [90m 137 |[39m     act(() [33m=>[39m {[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at Object.prop (app/shopkeeper/settings/page.test.tsx:134:41)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ resets changes back to the saved baseline
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 153 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+     [90m 154 |[39m     act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 155 |[39m       (checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"onChange"[39m) [36mas[39m () [33m=>[39m [36mvoid[39m)()[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 156 |[39m     })[33m;[39m
+     [90m 157 |[39m     wrapper[33m.[39mupdate()[33m;[39m
+     [90m 158 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at prop (app/shopkeeper/settings/page.test.tsx:155:38)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (app/shopkeeper/settings/page.test.tsx:154:8)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ shows save errors
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 188 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+     [90m 189 |[39m     act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 190 |[39m       (checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"onChange"[39m) [36mas[39m () [33m=>[39m [36mvoid[39m)()[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 191 |[39m     })[33m;[39m
+     [90m 192 |[39m     wrapper[33m.[39mupdate()[33m;[39m
+     [90m 193 |[39m     [36mawait[39m act([36masync[39m () [33m=>[39m {[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at prop (app/shopkeeper/settings/page.test.tsx:190:38)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (app/shopkeeper/settings/page.test.tsx:189:8)
+
+FAIL app/register/page.test.tsx (42.033 s)
+  ΓùÅ app/register page ΓÇ║ keeps the submit button disabled until required fields are filled
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: null
+
+    [0m [90m 153 |[39m     fillField(wrapper[33m,[39m [32m"register-mobile"[39m[33m,[39m 
+[32m"9876543210"[39m)[33m;[39m
+     [90m 154 |[39m     fillField(wrapper[33m,[39m [32m"register-password"[39m[33m,[39m 
+[32m"Password1!"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 155 |[39m     expect(wrapper[33m.[39mfind([32m'button[type="submit"]'[39m)[33m.[39
+mprop([32m"disabled"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m     |[39m                                                                    [31m[1m^[22m[39m
+     [90m 156 |[39m   })[33m;[39m
+     [90m 157 |[39m
+     [90m 158 |[39m   it([32m"provides a findButton helper"[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toBe (app/register/page.test.tsx:155:68)
+
+FAIL app/shopkeeper/orders/page.test.tsx
+  ΓùÅ Test suite failed to run
+
+    Cannot find module '../../testUtils' from 'app/shopkeeper/orders/page.test.tsx'
+
+    [0m [90m 3 |[39m [36mimport[39m [33mShopkeeperOrdersPage[39m [36mfrom[39m [32m"./page"[39m[33m;[39m
+     [90m 4 |[39m [36mimport[39m { [33mORDER_STATUSES[39m[33m,[39m [33mTEXT[39m } [36mfrom[39m 
+[32m"../../constants"[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m { collectText[33m,[39m flush[33m,[39m 
+findButton[33m,[39m mockFetch } [36mfrom[39m [32m"../../testUtils"[39m[33m;[39m
+     [90m   |[39m [31m[1m^[22m[39m
+     [90m 6 |[39m
+     [90m 7 |[39m [36mconst[39m order [33m=[39m {
+     [90m 8 |[39m   id[33m:[39m [32m"order-1"[39m[33m,[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:1031:11)
+      at Object.require (app/shopkeeper/orders/page.test.tsx:5:1)
+
+FAIL app/login/page.test.tsx (10.209 s)
+  ΓùÅ app/login page ΓÇ║ disables submit until both fields are filled
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: null
+
+    [0m [90m 63 |[39m     
+expect(submitButton[33m.[39mprop([32m"disabled"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 64 |[39m     fill(wrapper[33m,[39m [32m"user@example.com"[39m[33m,[39m [32m"pw"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 65 |[39m     expect(wrapper[33m.[39mfind([32m'button[type="submit"]'[39m)[33m.[39m
+prop([32m"disabled"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m    |[39m                                                                    [31m[1m^[22m[39m
+     [90m 66 |[39m   })[33m;[39m
+     [90m 67 |[39m
+     [90m 68 |[39m   it([32m"rejects invalid identifiers before calling the API"[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.toBe (app/login/page.test.tsx:65:68)
+
+  ΓùÅ app/login page ΓÇ║ honours the safe next redirect /shopkeeper/orders
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "/shopkeeper/orders"
+    Received: "/"
+
+    Number of calls: 1
+
+    [0m [90m 112 |[39m       fill(wrapper[33m,[39m [32m"user@example.com"[39m[33m,[39m 
+[32m"pw"[39m)[33m;[39m
+     [90m 113 |[39m       [36mawait[39m submit(wrapper)[33m;[39m
+    [31m[1m>[22m[39m[90m 114 |[39m       
+expect(router[33m.[39mpush)[33m.[39mtoHaveBeenCalledWith(next)[33m;[39m
+     [90m     |[39m                           [31m[1m^[22m[39m
+     [90m 115 |[39m     }[33m,[39m
+     [90m 116 |[39m   )[33m;[39m
+     [90m 117 |[39m[0m
+
+      at toHaveBeenCalledWith (app/login/page.test.tsx:114:27)
+
+  ΓùÅ app/login page ΓÇ║ honours the safe next redirect /admin
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "/admin"
+    Received: "/"
+
+    Number of calls: 1
+
+    [0m [90m 112 |[39m       fill(wrapper[33m,[39m [32m"user@example.com"[39m[33m,[39m 
+[32m"pw"[39m)[33m;[39m
+     [90m 113 |[39m       [36mawait[39m submit(wrapper)[33m;[39m
+    [31m[1m>[22m[39m[90m 114 |[39m       
+expect(router[33m.[39mpush)[33m.[39mtoHaveBeenCalledWith(next)[33m;[39m
+     [90m     |[39m                           [31m[1m^[22m[39m
+     [90m 115 |[39m     }[33m,[39m
+     [90m 116 |[39m   )[33m;[39m
+     [90m 117 |[39m[0m
+
+      at toHaveBeenCalledWith (app/login/page.test.tsx:114:27)
+
+FAIL app/layout.test.tsx
+  ΓùÅ app/layout ΓÇ║ wraps children in all application providers and chrome
+
+    Enzyme Internal Error: unknown node with tag 27
+
+    [0m [90m 33 |[39m
+     [90m 34 |[39m   it([32m"wraps children in all application providers and chrome"[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 35 |[39m     [36mconst[39m wrapper [33m=[39m mount(
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 36 |[39m       [33m<[39m[33mRootLayout[39m[33m>[39m
+     [90m 37 |[39m         [33m<[39m[33mmain[39m 
+data[33m-[39mtestid[33m=[39m[32m"content"[39m[33m>[39m[33mPage[39m 
+content[33m<[39m[33m/[39m[33mmain[39m[33m>[39m
+     [90m 38 |[39m       [33m<[39m[33m/[39m[33mRootLayout[39m[33m>[39m[33m,[39m[0m
+
+      at toTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:216:19)
+      at toTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:228:16)
+      at childrenToTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:139:27)
+      at toTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:228:16)
+      at childrenToTree (node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:129:27)
+      at Object.toTree [as getNode] 
+(node_modules/@belzile/enzyme-adapter-react-19/dist/ReactNineteenAdapter.js:395:105)
+      at new getNode (node_modules/enzyme/src/ReactWrapper.js:117:44)
+      at mount (node_modules/enzyme/src/mount.js:10:10)
+      at Object.<anonymous> (app/layout.test.tsx:35:26)
+
+
+Test Suites: 6 failed, 59 passed, 65 total
+Tests:       10 failed, 478 passed, 488 total
+Snapshots:   0 total
+Time:        93.336 s, estimated 95 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after 
+all tests finished?

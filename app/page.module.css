@@ -482,44 +482,48 @@
   }
 
   .heroArtwork {
-    min-height: 145px;
-    margin-top: -6px;
+    min-height: 170px;
+    margin-top: 4px;
+    padding: 8px 0;
   }
 
   .artHalo {
-    width: 155px;
-    height: 155px;
-    min-width: 155px;
-    min-height: 155px;
+    width: 148px;
+    height: 148px;
+    min-width: 148px;
+    min-height: 148px;
+    box-shadow: 0 16px 30px rgba(127, 86, 47, 0.18), inset 0 0 0 9px rgba(255, 255, 255, 0.4);
   }
 
   .foodTile {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    font-size: 1.7rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 1.5rem;
   }
 
   .foodTileOne {
-    top: 4px;
-    left: 17%;
+    top: 8px;
+    left: calc(50% - 104px);
   }
 
   .foodTileTwo {
-    right: 15%;
-    bottom: 4px;
+    right: calc(50% - 106px);
+    bottom: 8px;
   }
 
   .foodTileThree {
-    top: 20%;
-    right: 11%;
+    top: 16px;
+    right: calc(50% - 104px);
   }
 
   .artBadge {
-    bottom: 0;
-    left: 14%;
-    padding: 7px 10px;
-    font-size: 0.62rem;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    font-size: 0.6rem;
+    white-space: nowrap;
   }
 
   .menuSection {

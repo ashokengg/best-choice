@@ -227,7 +227,10 @@ export default function RegisterPage() {
             </Button>
             <div className={styles.formLinks}>
               <span>{TEXT.auth.alreadyHaveAccount}</span>
-              <Link href="/login" className={styles.loginLink}>{TEXT.auth.login}</Link>
+              <Link href="/login" onClick={(event) => {
+                const next = new URLSearchParams(window.location.search).get('next');
+                if (next) { event.preventDefault(); window.location.assign(`/login?next=${encodeURIComponent(next)}`); }
+              }} className={styles.loginLink}>{TEXT.auth.login}</Link>
             </div>
           </form>
         </>
@@ -235,7 +238,10 @@ export default function RegisterPage() {
         <section className={styles.successPanel} role="status">
           <span aria-hidden="true" className={styles.successIcon}>✓</span>
           <p className={styles.success}>{TEXT.auth.accountCreated}</p>
-          <Link className={styles.successLink} href="/login">{TEXT.auth.login}</Link>
+          <Link className={styles.successLink} href="/login" onClick={(event) => {
+            const next = new URLSearchParams(window.location.search).get('next');
+            if (next) { event.preventDefault(); window.location.assign(`/login?next=${encodeURIComponent(next)}`); }
+          }}>{TEXT.auth.login}</Link>
         </section>
       )}
     </main>

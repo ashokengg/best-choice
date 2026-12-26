@@ -14,8 +14,9 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
-  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input);
-  const isMobile = /^[6-9]\d{9}$/.test(input);
+  const identifier = input.trim();
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+  const isMobile = /^[6-9]\d{9}$/.test(identifier);
   const isValidInput = isEmail || isMobile;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -31,7 +32,7 @@ export default function LoginPage() {
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier: input, password }),
+        body: JSON.stringify({ identifier, password }),
       });
       const result = await response.json();
       if (!response.ok) {
@@ -39,11 +40,18 @@ export default function LoginPage() {
         return;
       }
       const requestedPath = new URLSearchParams(window.location.search).get("next");
-      router.push(
-        requestedPath === "/shopkeeper/orders" || requestedPath === "/admin"
-          ? requestedPath
-          : "/",
-      );
+      let destination = "/";
+      if (requestedPath) {
+        try {
+          const parsedDestination = new URL(requestedPath, window.location.origin);
+          if (parsedDestination.origin === window.location.origin) {
+            destination = `${parsedDestination.pathname}${parsedDestination.search}${parsedDestination.hash}`;
+          }
+        } catch {
+          destination = "/";
+        }
+      }
+      router.push(destination);
     } catch {
       setError(TEXT.auth.serverUnavailable);
     } finally {
@@ -88,7 +96,10 @@ export default function LoginPage() {
         </Button>
 
         <div className={styles.formLinks}>
-          <Link href="/register" className={styles.registerLink}>
+          <Link href="/register" onClick={(event) => {
+            const next = new URLSearchParams(window.location.search).get('next');
+            if (next) { event.preventDefault(); window.location.assign(`/register?next=${encodeURIComponent(next)}`); }
+          }} className={styles.registerLink}>
             {TEXT.auth.register}
           </Link>
           <Link href="/forgot-password" className={styles.forgot}>

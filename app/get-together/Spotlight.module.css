@@ -1,0 +1,17 @@
+.spotlight { --spotlight-pulse: 0; position: fixed; z-index: 3000; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 48px 18px 25px; background: radial-gradient(circle at 50% 40%, rgba(67, 112, 75, calc(.24 + var(--spotlight-pulse) * .32)), transparent 42%), linear-gradient(145deg, #101d15, #223729 52%, #111b14); color: #fffdf4; }
+.brand { position: absolute; top: 22px; margin: 0; color: #b9cfb5; font-size: .65rem; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+.exit { position: absolute; z-index: 2; top: 14px; right: 17px; min-height: 38px; padding: 0 12px; border: 1px solid rgba(238, 246, 234, .2); border-radius: 999px; background: rgba(255, 255, 255, .08); color: #f3f6ee; cursor: pointer; font: inherit; font-size: .85rem; }
+.exit span { font-size: .7rem; }
+.slide { position: relative; z-index: 1; display: flex; width: min(780px, 100%); min-height: min(65vh, 520px); flex-direction: column; align-items: center; justify-content: center; animation: spotlightReveal .7s ease both; text-align: center; }
+.photo { width: 180px; height: 180px; border: 5px solid rgba(255, 255, 255, .85); border-radius: 50%; box-shadow: 0 0 calc(24px + var(--spotlight-pulse) * 60px) rgba(196, 221, 170, calc(.08 + var(--spotlight-pulse) * .3)); object-fit: cover; }
+.counter { margin: 18px 0 5px; color: #b9cfb5; font-size: .63rem; font-weight: 850; letter-spacing: .17em; }
+.slide h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.04em; }
+.description { max-width: 690px; min-height: 90px; margin: 18px 0 0; color: #e4eadf; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.05rem, 2.6vw, 1.55rem); line-height: 1.7; }
+.description span { color: #e4c680; }
+.controls { position: relative; z-index: 1; display: flex; max-width: 780px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.controls button { min-height: 38px; padding: 0 13px; border: 1px solid rgba(239, 244, 235, .18); border-radius: 999px; background: rgba(246, 249, 241, .08); color: #f5f7ef; cursor: pointer; font: inherit; font-size: .7rem; font-weight: 750; }
+.controls .mainControl { border-color: #e7cc91; background: #e7cc91; color: #273d2d; }
+.orbit { position: absolute; width: min(62vw, 650px); aspect-ratio: 1; border: 1px solid rgba(223, 238, 214, .055); border-radius: 50%; box-shadow: 0 0 80px rgba(210, 233, 192, calc(.025 + var(--spotlight-pulse) * .08)); }
+@keyframes spotlightReveal { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .slide { animation: none; } }
+@media (max-width: 520px) { .slide { min-height: min(62vh, 470px); } .photo { width: 142px; height: 142px; } .description { min-height: 80px; } }

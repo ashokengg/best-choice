@@ -57,7 +57,7 @@ export const TEXT = {
     specialEditorAria: 'Manage header special items',
     shoppingCartAria: 'Shopping cart',
     directions: 'Get directions to Lalitha Home Foods',
-    aboutUs: 'ABOUT US',
+    aboutUs: 'KNOW US',
     locationPermissionDenied: 'Allow location access in your browser or device to get directions.',
     locationUnavailable: 'Your device location is unavailable. Check location services and try again.',
     locationTimeout: 'Could not get your location in time. Please try again.',

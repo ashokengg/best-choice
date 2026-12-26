@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import CloseRounded from '@mui/icons-material/CloseRounded';
+import OpenInFullRounded from '@mui/icons-material/OpenInFullRounded';
+import CloseFullscreenRounded from '@mui/icons-material/CloseFullscreenRounded';
 import SmartToyOutlined from '@mui/icons-material/SmartToyOutlined';
-import SendRounded from '@mui/icons-material/SendRounded';
+import ArrowUpwardRounded from '@mui/icons-material/ArrowUpwardRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { MENU_PRODUCTS, PRODUCTS, type Product } from '../config/products';
 import { TEXT } from '../constants';
@@ -24,8 +27,98 @@ type ChatMessage = {
   links?: ChatLink[];
 };
 
-function createReply(query: string, allowFavorites = true): Omit<ChatMessage, 'id' | 'role'> {
+const GET_TOGETHER_WELCOME = 'I can help you manage plan groups, invite members, discuss places, and save group memories. Person profiles require a name of up to 10 characters, gender, passion, marital status, and an image. Instagram is optional.';
+const GET_TOGETHER_QUESTIONS = [
+  'How do I add a person?',
+  'How do I invite members?',
+  'How do we choose a destination?',
+  'How do I complete an event?',
+  'What is PINYO mode?',
+];
+
+function createReply(query: string, allowFavorites = true, isGetTogetherPage = false): Omit<ChatMessage, 'id' | 'role'> {
   const normalized = query.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').trim();
+
+  if (isGetTogetherPage && /\b(required|mandatory|details|fields)\b/.test(normalized)) {
+    return {
+      text: 'Every profile needs a name of up to 10 characters, gender, passion (up to 250 characters), marital status, and an image. Instagram is optional. If you add it, an available Instagram profile photo can be used.',
+      links: [{ href: '/get-together#person-title', label: 'Add person details' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(invite|invitation|join|membership|member|admin)\b/.test(normalized)) {
+    return {
+      text: 'A group admin can create a one-use invite link from Group tools. It expires after seven days. Admins can promote or remove members while the group is Active; an invitee must sign in before joining.',
+      links: [{ href: '/get-together#people-title', label: 'Open group tools' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(destination|place|location|pin code|pincode|map|where are we going)\b/.test(normalized)) {
+    return {
+      text: 'Active group members can suggest places and discuss each idea. The group admin chooses the final destination, and changing that choice needs a reason. Map directions open in Google Maps. PIN-code ideas require a configured provider and should be verified before travel.',
+      links: [{ href: '/get-together#people-title', label: 'Open destination ideas' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(status|on hold|pause|complete|finish|close event)\b/.test(normalized)) {
+    return {
+      text: 'A group admin can place an Active group on hold, reactivate it, or complete the event. Completing it freezes the profiles and creates an Our Memories page for the group.',
+      links: [{ href: '/get-together#people-title', label: 'Open event controls' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(pinyo|spotlight|projector|memory|memories|replay)\b/.test(normalized)) {
+    return {
+      text: 'Spotlight reveals profile descriptions with Previous, Next, Pause, and Fullscreen controls. PINYO is an optional group mode for groups with at least 10 members and an uploaded sound. After an event is completed, its Our Memories page can be replayed by group members.',
+      links: [{ href: '/get-together#people-title', label: 'Open group profiles' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(tip|donat|orphanage|payment)\b/.test(normalized)) {
+    return {
+      text: 'Tips and donations are currently disabled because no payment provider or verified orphanage has been configured. Planning remains available.',
+      links: [{ href: '/get-together#people-title', label: 'Return to the plan' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(song|music|audio|sound)\b/.test(normalized)) {
+    return {
+      text: 'A profile can include one optional uploaded audio clip. The same clip can play from the profile or in PINYO mode. Clips must be no larger than 256 KB.',
+      links: [{ href: '/get-together#person-title', label: 'Edit person details' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(delete|remove)\b/.test(normalized)) {
+    return {
+      text: 'Open the person card menu, choose Delete, and enter a reason in the confirmation popup.',
+      links: [{ href: '/get-together#people-title', label: 'View group members' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(edit|update)\b/.test(normalized)) {
+    return {
+      text: 'Open the three-dot menu on a person card and choose Edit. Update the required details, then save your changes.',
+      links: [{ href: '/get-together#people-title', label: 'View group members' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(image|photo|instagram|passion|gender|marital|married)\b/.test(normalized)) {
+    return {
+      text: 'Name (up to 10 characters), gender, passion, marital status, and an image are required. Instagram is optional. Passion can be up to 250 characters; an available Instagram profile photo can be used when you add a profile link.',
+      links: [{ href: '/get-together#person-title', label: 'Add person details' }],
+    };
+  }
+
+  if (isGetTogetherPage && /\b(add|create|group|person|people|profile|plan|together)\b/.test(normalized)) {
+    return {
+      text: 'Create a plan group first. Then choose that group, complete every required profile field, and add the person to the group.',
+      links: [
+        { href: '/get-together#groups-title', label: 'Create a plan group' },
+        { href: '/get-together#person-title', label: 'Add person details' },
+      ],
+    };
+  }
+
   const product = [...PRODUCTS]
     .sort((a, b) => b.title.length - a.title.length)
     .find((item) => normalized.includes(item.title.toLowerCase()) || normalized.includes(item.slug));
@@ -88,24 +181,56 @@ function createReply(query: string, allowFavorites = true): Omit<ChatMessage, 'i
   }
 
   return {
-    text: TEXT.chat.fallbackReply,
-    links: [
-      { href: '/#menu', label: TEXT.chat.browseMenu },
-      { href: '/cart', label: TEXT.chat.openCart },
-    ],
+    text: isGetTogetherPage
+      ? 'I can help with plan groups and person profiles. Ask me how to add, edit, or remove someone.'
+      : TEXT.chat.fallbackReply,
+    links: isGetTogetherPage
+      ? [{ href: '/get-together#groups-title', label: 'Open Get Together planner' }]
+      : [
+          { href: '/#menu', label: TEXT.chat.browseMenu },
+          { href: '/cart', label: TEXT.chat.openCart },
+        ],
   };
 }
 
 export default function ChatAssistant() {
   const { canUseFavorites } = useAccountRole();
+  const pathname = usePathname();
+  const isGetTogetherPage = pathname?.startsWith('/get-together') ?? false;
   const [isOpen, setIsOpen] = useState(false);
+  const [isMaximized, setIsMaximized] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: 0, role: 'assistant', text: TEXT.chat.welcome },
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    { id: 0, role: 'assistant', text: isGetTogetherPage ? GET_TOGETHER_WELCOME : TEXT.chat.welcome },
   ]);
   const nextId = useRef(1);
   const conversationRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const welcome = isGetTogetherPage ? GET_TOGETHER_WELCOME : TEXT.chat.welcome;
+    const contextMessageId = nextId.current++;
+    setMessages((current) => {
+      if (current.length === 1 && current[0].id === 0) {
+        return current[0].text === welcome ? current : [{ ...current[0], text: welcome }];
+      }
+
+      const contextMessage = isGetTogetherPage
+      ? 'You are in the Get Together planner. I can help with memberships, destination ideas, event controls, profiles, PINYO, and memories.'
+        : 'You are back in the food shop. I can help with the menu, orders, and delivery.';
+      if (current[current.length - 1]?.text === contextMessage) return current;
+
+      return [
+        ...current,
+        {
+          id: contextMessageId,
+          role: 'assistant',
+          text: contextMessage,
+          ...(isGetTogetherPage ? { links: [{ href: '/get-together#groups-title', label: 'Open planner' }] } : {}),
+        },
+      ];
+    });
+  }, [isGetTogetherPage]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -120,7 +245,7 @@ export default function ChatAssistant() {
     setMessages((current) => [
       ...current,
       { id: nextId.current++, role: 'user', text },
-      { id: nextId.current++, role: 'assistant', ...createReply(text, canUseFavorites) },
+      { id: nextId.current++, role: 'assistant', ...createReply(text, canUseFavorites, isGetTogetherPage) },
     ]);
     setInput('');
   };
@@ -136,7 +261,7 @@ export default function ChatAssistant() {
         <section
           aria-label={TEXT.chat.title}
           aria-modal="false"
-          className={styles.panel}
+          className={`${styles.panel} ${isMaximized ? styles.maximized : ""}`}
           role="dialog"
         >
           <header className={styles.header}>
@@ -145,12 +270,21 @@ export default function ChatAssistant() {
             </span>
             <div className={styles.headerText}>
               <strong>{TEXT.chat.title}</strong>
-              <span>{TEXT.chat.subtitle}</span>
+              <span>{isGetTogetherPage ? 'Plan groups and profiles' : TEXT.chat.subtitle}</span>
             </div>
+            <button
+              aria-label={isMaximized ? 'Minimize chat' : 'Maximize chat'}
+              className={styles.closeButton}
+              onClick={() => setIsMaximized((maximized) => !maximized)}
+              title={isMaximized ? 'Minimize' : 'Maximize'}
+              type="button"
+            >
+              {isMaximized ? <CloseFullscreenRounded /> : <OpenInFullRounded />}
+            </button>
             <button
               aria-label={TEXT.chat.close}
               className={styles.closeButton}
-              onClick={() => setIsOpen(false)}
+              onClick={() => { setIsOpen(false); setIsMaximized(false); }}
               type="button"
             >
               <CloseRounded />
@@ -181,7 +315,7 @@ export default function ChatAssistant() {
             ))}
             {messages.length === 1 && (
               <div className={styles.quickQuestions}>
-                {[TEXT.chat.menuQuestion, TEXT.chat.orderQuestion, TEXT.chat.trackQuestion].map((question) => (
+                {(isGetTogetherPage ? GET_TOGETHER_QUESTIONS : [TEXT.chat.menuQuestion, TEXT.chat.orderQuestion, TEXT.chat.trackQuestion]).map((question) => (
                   <button key={question} onClick={() => sendMessage(question)} type="button">
                     {question}
                   </button>
@@ -202,7 +336,7 @@ export default function ChatAssistant() {
               value={input}
             />
             <button aria-label={TEXT.chat.send} disabled={!input.trim()} type="submit">
-              <SendRounded />
+              <ArrowUpwardRounded />
             </button>
           </form>
         </section>

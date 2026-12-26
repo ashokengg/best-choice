@@ -1,0 +1,99 @@
+﻿node : FAIL app/shopkeeper/settings/page.test.tsx
+    + CategoryInfo          : NotSpecified: (FAIL app/shopke...s/page.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  app/shopkeeper/settings page
+    ├ù shows a loading state then loads settings (107 ms)
+    ΓêÜ shows a load error when the API fails (63 ms)
+    ΓêÜ validates the special items response (78 ms)
+    ΓêÜ toggles the festival animation and saves settings (157 ms)
+    ├ù toggles special item selection and enforces the limit (62 ms)
+    ├ù resets changes back to the saved baseline (46 ms)
+    ├ù shows save errors (105 ms)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ shows a loading state then loads settings
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 37 |[39m     expect(collectText(wrapper))[33m.[39mtoContain([32m"Shop Settings"[39m)[33m;[39m
+     [90m 38 |[39m     expect(collectText(wrapper))[33m.[39mtoContain([32m"On"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 39 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"dosa"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                                         [31m[1m^[22m[39m
+     [90m 40 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"puri"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mfalse[39m)[33m;[39m
+     [90m 41 |[39m     expect(
+     [90m 42 |[39m       wrapper[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at Object.prop (app/shopkeeper/settings/page.test.tsx:39:41)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ toggles special item selection and enforces the limit
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 130 |[39m     })[33m;[39m
+     [90m 131 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+    [31m[1m>[22m[39m[90m 132 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"dosa"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m     |[39m                                         [31m[1m^[22m[39m
+     [90m 133 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"upma"[39m)[33m.[39mprop([32m"disabled"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 134 |[39m
+     [90m 135 |[39m     act(() [33m=>[39m {[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at Object.prop (app/shopkeeper/settings/page.test.tsx:132:41)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ resets changes back to the saved baseline
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 151 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+     [90m 152 |[39m     act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 153 |[39m       (checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"onChange"[39m) [36mas[39m () [33m=>[39m [36mvoid[39m)()[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 154 |[39m     })[33m;[39m
+     [90m 155 |[39m     wrapper[33m.[39mupdate()[33m;[39m
+     [90m 156 |[39m     expect(checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"checked"[39m))[33m.[39mtoBe([36mtrue[39m)[33m;[39m[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at prop (app/shopkeeper/settings/page.test.tsx:153:38)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (app/shopkeeper/settings/page.test.tsx:152:8)
+
+  ΓùÅ app/shopkeeper/settings page ΓÇ║ shows save errors
+
+    Method ΓÇ£propsΓÇ¥ is meant to be run on 1 node. 0 found instead.
+
+    [0m [90m 186 |[39m     [36mconst[39m wrapper [33m=[39m [36mawait[39m render()[33m;[39m
+     [90m 187 |[39m     act(() [33m=>[39m {
+    [31m[1m>[22m[39m[90m 188 |[39m       (checkboxFor(wrapper[33m,[39m 
+[32m"bonda"[39m)[33m.[39mprop([32m"onChange"[39m) [36mas[39m () [33m=>[39m [36mvoid[39m)()[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 189 |[39m     })[33m;[39m
+     [90m 190 |[39m     wrapper[33m.[39mupdate()[33m;[39m
+     [90m 191 |[39m     [36mawait[39m act([36masync[39m () [33m=>[39m {[0m
+
+      at ReactWrapper.single (node_modules/enzyme/src/ReactWrapper.js:1168:13)
+      at ReactWrapper.single [as props] (node_modules/enzyme/src/ReactWrapper.js:710:17)
+      at ReactWrapper.props [as prop] (node_modules/enzyme/src/ReactWrapper.js:827:17)
+      at prop (app/shopkeeper/settings/page.test.tsx:188:38)
+      at process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:890:22)
+      at Object.<anonymous> (app/shopkeeper/settings/page.test.tsx:187:8)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 3 passed, 7 total
+Snapshots:   0 total
+Time:        5.419 s
+Ran all test suites matching app/shopkeeper/settings/page.test.tsx.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after 
+all tests finished?

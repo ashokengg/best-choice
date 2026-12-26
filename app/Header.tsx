@@ -6,7 +6,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Button, Menu, MenuItem } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
+import InfoRoundedIcon from '@mui/icons-material/InfoRounded';
+import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
 import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
 import { useCallback, useEffect, useState } from 'react';
 import { useFavorites } from './context/FavoritesContext';
@@ -19,12 +20,16 @@ import { DEFAULT_SPECIAL_ITEMS } from './config/specialItems';
 import { TEXT } from './constants';
 import styles from './Header.module.css';
 import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import { isDefaultAdminEmail } from '../lib/adminAccess';
 
 function Header() { 
 const router = useRouter();
 const pathname = usePathname();
-const { searchTerm, setSearchTerm } = useSearch();
+const isGetTogetherActive = pathname === '/get-together' || pathname.startsWith('/get-together/');
+const { searchTerm, setSearchTerm, searchOpen, openSearch, closeSearch } = useSearch();
 const { favoriteCount } = useFavorites();
 const { isManagingAvailability, toggleAvailabilityManagement, availabilityError } = useAvailability();
 const [isSignedIn, setIsSignedIn] = useState(false);
@@ -47,11 +52,28 @@ const [specialItems, setSpecialItems] = useState<string[]>(DEFAULT_SPECIAL_ITEMS
 const [specialItemsError, setSpecialItemsError] = useState('');
 const [isGettingDirections, setIsGettingDirections] = useState(false);
 const [directionsError, setDirectionsError] = useState('');
-const closeProductSearch = useCallback(() => setSearchTerm(''), [setSearchTerm]);
+const [mobileNavOpen, setMobileNavOpen] = useState(false);
+const closeProductSearch = useCallback(() => closeSearch(), [closeSearch]);
+
+const isSearchAvailable = pathname !== '/cart' && !pathname.startsWith('/cart/') && pathname !== '/checkout' && !pathname.startsWith('/checkout/');
+
+const closeMobileLayers = () => {
+  setMobileNavOpen(false);
+  closeSearch();
+};
 
 useEffect(() => {
   if (pathname === '/') setSearchTerm('');
 }, [pathname, setSearchTerm]);
+
+useEffect(() => {
+  if (!searchOpen) return;
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') closeSearch();
+  };
+  window.addEventListener('keydown', onKeyDown);
+  return () => window.removeEventListener('keydown', onKeyDown);
+}, [searchOpen, closeSearch]);
 
 const visibleSpecialItems = specialItems
   .map((slug) => PRODUCTS.find((product) => product.slug === slug))
@@ -219,6 +241,7 @@ const visibleSpecialItems = specialItems
   };
 
   const handleManageItemsClick = () => {
+    closeMobileLayers();
     if (!isManagingAvailability && window.location.pathname !== '/') {
       router.push('/');
     }
@@ -244,7 +267,7 @@ const visibleSpecialItems = specialItems
 
   return (
     <>
-    <nav className="header">
+    <nav className={`header ${mobileNavOpen ? 'mobileNavOpen' : ''}`}>
       <div className="header-main">
         <div className="header-brand">
           <div className="header-logo-group">
@@ -267,37 +290,26 @@ const visibleSpecialItems = specialItems
           </div>
           <Link
             aria-label={TEXT.header.homeAria}
-            className={styles.headerHomeLink}
+            className={`header-home-link ${styles.headerHomeLink}`}
             href="/"
             title="Home"
           >
             <HomeRoundedIcon aria-hidden="true" />
             <span>Home</span>
           </Link>
+          {!isAdmin && !isShopkeeper && (
+            <Link aria-label={TEXT.header.favoritesAria(favoriteCount)} className="header-favorites-link" href="/favorites">
+              <FavoriteBorderIcon aria-hidden="true" />
+              <span>{TEXT.header.favorites}</span>
+              {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
+            </Link>
+          )}
         </div>
-        {pathname !== '/cart' && !pathname.startsWith('/cart/') && pathname !== '/checkout' && !pathname.startsWith('/checkout/') && (
-          <input
-            type="text"
-            spellCheck={false}
-            placeholder={TEXT.header.searchPlaceholder}
-            className="search-input header-top-search"
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-          />
-        )}
         <div className="header-actions">
-          <div className="header-mobile-shortcuts">
-            <div className={styles.mobileShortcutLeft}>
-            {!isAdmin && !isShopkeeper && (
-              <Link aria-label={TEXT.header.favoritesAria(favoriteCount)} className="header-favorites-link" href="/favorites">
-                <FavoriteBorderIcon aria-hidden="true" />
-                <span>{TEXT.header.favorites}</span>
-                {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
-              </Link>
-            )}
+          {isSearchAvailable && (
             <button
               aria-label={TEXT.header.directions}
-              className={styles.directionsButton}
+              className={`header-find-shop ${styles.directionsButton} ${styles.mobileDirectionsButton}`}
               disabled={isGettingDirections}
               onClick={openShopDirections}
               title={TEXT.header.directions}
@@ -306,29 +318,76 @@ const visibleSpecialItems = specialItems
               <span className={styles.directionsIcon}><MapOutlinedIcon aria-hidden="true" /></span>
               <span className={styles.directionsLabel}>Find Shop</span>
             </button>
+          )}
+          {isSearchAvailable && (
+            <div className={`header-search-row ${searchOpen ? 'searchRowOpen' : ''}`}>
+              <SearchRoundedIcon aria-hidden="true" className={`searchRowIcon ${styles.searchRowIcon}`} />
+              <input
+                type="text"
+                spellCheck={false}
+                placeholder={TEXT.header.searchPlaceholder}
+                className="search-input header-top-search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') closeSearch();
+                }}
+              />
+              <button
+                type="button"
+                aria-label="Close search"
+                className={`searchCloseButton ${styles.searchCloseButton}`}
+                onClick={closeSearch}
+              >
+                <CloseRoundedIcon aria-hidden="true" />
+              </button>
             </div>
-            <div className={styles.mobileShortcutRight}>
-            <Link
-              aria-current={pathname === '/about' ? 'page' : undefined}
-              className={`header-mobile-about ${styles.headerMobileAbout}`}
-              href="/about"
-            >
-              {TEXT.header.aboutUs}
-            </Link>
-            <Button
+          )}
+          {isSearchAvailable && (
+            <button
               type="button"
-              aria-label={TEXT.header.accountMenu}
-              aria-controls={accountMenuAnchor ? 'account-menu' : undefined}
-              aria-haspopup="true"
-              aria-expanded={accountMenuAnchor ? 'true' : undefined}
-              onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
-              className={`header-mobile-menu ${styles.headerMobileMenu}`}
-              title={TEXT.header.accountMenu}
+              aria-label="Search products"
+              aria-expanded={searchOpen ? 'true' : undefined}
+              className={`header-icon-button header-search-toggle ${styles.mobileSearchButton}`}
+              onClick={() => {
+                if (searchOpen) {
+                  closeSearch();
+                } else {
+                  setMobileNavOpen(false);
+                  openSearch();
+                }
+              }}
+              title="Search products"
             >
-              <MenuIcon />
-            </Button>
-            </div>
-          </div>
+              {<SearchRoundedIcon aria-hidden="true" />}
+            </button>
+          )}
+          {mobileNavOpen && (
+            <button
+              type="button"
+              aria-label="Close navigation menu"
+              className={`header-icon-button header-nav-toggle header-nav-toggle-close ${styles.mobileMoreButton}`}
+              onClick={() => setMobileNavOpen(false)}
+              title="Close navigation menu"
+            >
+              <CloseRoundedIcon aria-hidden="true" />
+            </button>
+          )}
+          {!mobileNavOpen && (
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              aria-controls="header-categories"
+              className={`header-icon-button header-nav-toggle ${styles.mobileMoreButton}`}
+              onClick={() => {
+                closeSearch();
+                setMobileNavOpen(true);
+              }}
+              title="Open navigation menu"
+            >
+              <MenuIcon aria-hidden="true" />
+            </button>
+          )}
           <div className="header-account-actions">
             {availabilityError && <span role="alert" className="header-error header-availability-error">{availabilityError}</span>}
             {!isSignedIn ? (
@@ -341,6 +400,18 @@ const visibleSpecialItems = specialItems
             ) : (
               <span className={styles.signedInName}>{userName || TEXT.header.customer}</span>
             )}
+        <Button
+          type="button"
+          aria-label={TEXT.header.accountMenu}
+          aria-controls={accountMenuAnchor ? 'account-menu' : undefined}
+          aria-haspopup="true"
+          aria-expanded={accountMenuAnchor ? 'true' : undefined}
+          onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
+          className={`header-account-menu-button ${styles.accountButton}`}
+          title={TEXT.header.accountMenu}
+        >
+          <AccountCircleOutlinedIcon aria-hidden="true" />
+        </Button>
             <Menu
               id="account-menu"
               anchorEl={accountMenuAnchor}
@@ -401,20 +472,47 @@ const visibleSpecialItems = specialItems
           </div>
         </div>
       </div>
-      <div className="header-categories">
+      <div id="header-categories" className="header-categories">
         <div className={`header-category-group ${styles.specialCategoryGroup}`}>
           <div className={styles.specialHeading}>
             <h3>{TEXT.header.specialItemsHeading}</h3>
           </div>
           <div className="header-category-links">
             {visibleSpecialItems.map((product) => (
-              <Link className="snacks" href={`/${product.slug}`} key={product.slug}>
+              <Link className="snacks" href={`/${product.slug}`} key={product.slug} onClick={closeMobileLayers}>
                 {product.title.toUpperCase()}
               </Link>
             ))}
           </div>
         </div>
-        <div className={styles.headerRightActions}>
+        <div className={`header-right-actions ${styles.headerRightActions}`}>
+          {!isAdmin && !isShopkeeper && (
+            <Link
+              aria-label={TEXT.header.favoritesAria(favoriteCount)}
+              className={`header-favorites-link-panel header-panel-link header-panel-favorites`}
+              href="/favorites"
+              onClick={closeMobileLayers}
+            >
+              <FavoriteBorderIcon aria-hidden="true" />
+              <span>{TEXT.header.favorites}</span>
+              {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
+            </Link>
+          )}
+          {isSearchAvailable && (
+            <button
+              type="button"
+              className={`header-panel-link header-panel-find-shop ${styles.getTogetherToggle}`}
+              disabled={isGettingDirections}
+              onClick={() => {
+                closeMobileLayers();
+                openShopDirections();
+              }}
+              title={TEXT.header.directions}
+            >
+              <MapOutlinedIcon aria-hidden="true" />
+              <span>Find Shop</span>
+            </button>
+          )}
           {isShopkeeper && pathname !== '/cart' && !pathname.startsWith('/cart/') && pathname !== '/checkout' && !pathname.startsWith('/checkout/') && (
             <Button
               type="button"
@@ -425,26 +523,31 @@ const visibleSpecialItems = specialItems
               {isManagingAvailability ? TEXT.header.done : TEXT.header.manageItems}
             </Button>
           )}
+        <Button
+          type="button"
+          role="switch"
+          aria-checked={isGetTogetherActive}
+          aria-label="Get Together planner"
+          onClick={() => {
+            closeMobileLayers();
+            router.push(isGetTogetherActive ? '/' : '/get-together');
+          }}
+          className={`${styles.getTogetherToggle} ${isGetTogetherActive ? styles.getTogetherToggleActive : ""} ${styles.headerGetTogetherButton ?? ""}`}
+          title="Get Together planner"
+        >
+          <PeopleAltOutlinedIcon aria-hidden="true" />
+          <span>Get Together</span>
+          <span aria-hidden="true" className={styles.getTogetherSwitch}><span /></span>
+        </Button>
         <Link
           aria-current={pathname === '/about' ? 'page' : undefined}
           className={`snacks ${styles.aboutLink}`}
           href="/about"
+          onClick={closeMobileLayers}
         >
+          <InfoRoundedIcon aria-hidden="true" className={styles.aboutIcon} />
           {TEXT.header.aboutUs}
-          <HandshakeOutlinedIcon aria-hidden="true" className={styles.aboutIcon} />
         </Link>
-        <Button
-          type="button"
-          aria-label={TEXT.header.accountMenu}
-          aria-controls={accountMenuAnchor ? 'account-menu' : undefined}
-          aria-haspopup="true"
-          aria-expanded={accountMenuAnchor ? 'true' : undefined}
-          onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
-          className={`header-account-menu-button ${styles.accountButton}`}
-          title={TEXT.header.accountMenu}
-        >
-          <MenuIcon />
-        </Button>
         </div>
       </div>
     </nav>
@@ -462,7 +565,7 @@ const visibleSpecialItems = specialItems
               onClick={() => setIsProfileOpen(false)}
               type="button"
             >
-              ×
+              Ãƒâ€”
             </button>
           </header>
           <form className={styles.profileForm} onSubmit={saveProfile} noValidate>
