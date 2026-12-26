@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@mui/material';
@@ -19,7 +20,7 @@ export default function LoginPage() {
   const isMobile = /^[6-9]\d{9}$/.test(identifier);
   const isValidInput = isEmail || isMobile;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");

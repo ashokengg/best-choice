@@ -1,10 +1,12 @@
 import { after, NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { connectToDatabase } from '@/lib/mongodb';
 import { getAuthenticatedUser } from '@/lib/auth';
 import { getGetTogetherGroupAccess } from '@/lib/getTogetherAccess';
 import GetTogetherGroup from '@/models/GetTogetherGroup';
 import GetTogetherActivity from '@/models/GetTogetherActivity';
 import GetTogetherMemory from '@/models/GetTogetherMemory';
+import type { GetTogetherMemoryDoc } from '@/models/GetTogetherMemory';
 import GetTogetherPerson from '@/models/GetTogetherPerson';
 import { processGetTogetherThankYouEmails, queueGetTogetherThankYouEmails } from '@/lib/getTogetherThankYouEmail';
 
@@ -40,7 +42,7 @@ export async function POST(request: Request, context: RouteContext) {
       photoPersonId: person._id, favoriteSongTitle: person.favoriteSongTitle ?? '', sequence,
     }));
     const endingSongPerson = people.find((person) => Boolean(person.favoriteSongAudio || person.pinyoSound));
-    let memory: Awaited<ReturnType<typeof GetTogetherMemory.create>>;
+    let memory: GetTogetherMemoryDoc & mongoose.Document;
     try {
       memory = await GetTogetherMemory.create({
         groupId: access.group._id, createdBy: user._id, title: access.group.name,

@@ -28,11 +28,12 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (access.group.status !== 'ACTIVE') return NextResponse.json({ error: 'Only Active groups can change their final destination.' }, { status: 409 });
     const destination = await GetTogetherDestination.findOne({ _id: destinationId, groupId: access.group._id }).lean();
     if (!destination) return NextResponse.json({ error: 'Destination not found in this group.' }, { status: 404 });
-    const previousDestinationId = access.group.finalDestinationId ? String(access.group.finalDestinationId) : null;
+    const previousDestinationObjectId = access.group.finalDestinationId ?? null;
+    const previousDestinationId = previousDestinationObjectId ? String(previousDestinationObjectId) : null;
     if (previousDestinationId === destinationId) return NextResponse.json({ destinationId, unchanged: true });
     if (previousDestinationId && !reason) return NextResponse.json({ error: 'Add a short reason when changing the final destination.' }, { status: 400 });
     access.group.finalDestinationId = destination._id;
-    access.group.finalDestinationHistory.push({ previousDestinationId: previousDestinationId ?? undefined, destinationId: destination._id, reason, changedBy: user._id, changedAt: new Date() });
+    access.group.finalDestinationHistory.push({ previousDestinationId: previousDestinationObjectId, destinationId: destination._id, reason, changedBy: user._id, changedAt: new Date() });
     await access.group.save();
     await GetTogetherActivity.create({
       groupId: access.group._id, actorId: user._id,

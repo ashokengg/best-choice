@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { DEFAULT_AVAILABILITY } from '../config/availability';
 import { TEXT } from '../constants';
 import { hasShopkeeperAccess } from '../../lib/adminAccess';
@@ -15,7 +16,7 @@ type AvailabilityContextType = {
 
 const AvailabilityContext = createContext<AvailabilityContextType | undefined>(undefined);
 
-export function AvailabilityProvider({ children }: { children: React.ReactNode }) {
+export function AvailabilityProvider({ children }: { children: ReactNode }) {
   const [availability, setAvailability] = useState(DEFAULT_AVAILABILITY);
   const [isManagingAvailability, setIsManagingAvailability] = useState(false);
   const [availabilityError, setAvailabilityError] = useState('');

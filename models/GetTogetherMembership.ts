@@ -1,7 +1,19 @@
 import mongoose, { Schema } from 'mongoose';
+import type { Types } from 'mongoose';
 
 export const GET_TOGETHER_MEMBERSHIP_ROLES = ['ADMIN', 'MEMBER'] as const;
 export const GET_TOGETHER_MEMBERSHIP_STATES = ['ACTIVE', 'PENDING'] as const;
+
+export type GetTogetherMembershipDoc = {
+  groupId: Types.ObjectId;
+  userId: Types.ObjectId;
+  role: (typeof GET_TOGETHER_MEMBERSHIP_ROLES)[number];
+  state: (typeof GET_TOGETHER_MEMBERSHIP_STATES)[number];
+  invitedBy: Types.ObjectId | null;
+  joinedAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 const getTogetherMembershipSchema = new Schema(
   {
@@ -18,7 +30,8 @@ const getTogetherMembershipSchema = new Schema(
 getTogetherMembershipSchema.index({ groupId: 1, userId: 1 }, { unique: true });
 getTogetherMembershipSchema.index({ userId: 1, state: 1, groupId: 1 });
 
-const GetTogetherMembership = mongoose.models.GetTogetherMembership
-  || mongoose.model('GetTogetherMembership', getTogetherMembershipSchema);
+const GetTogetherMembership: mongoose.Model<GetTogetherMembershipDoc> =
+  (mongoose.models.GetTogetherMembership as mongoose.Model<GetTogetherMembershipDoc>)
+  || mongoose.model<GetTogetherMembershipDoc>('GetTogetherMembership', getTogetherMembershipSchema);
 
 export default GetTogetherMembership;

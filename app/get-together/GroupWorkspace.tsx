@@ -17,7 +17,7 @@ type WorkspaceGroup = {
   id: string; name: string; ownerId: string; eventDate: string | null; eventLocation: string; eventNotes: string;
   status: GroupStatus; onHoldReason: string; completedAt: string | null; closingMessage: string;
   isAdmin: boolean; memberCount: number; members: Array<{ id: string; name: string; email: string; role: string; isCreator: boolean; isCurrentUser: boolean; joinedAt: string | null }>;
-  invitations: Invitation[]; pinyoEnabled: boolean; finalDestinationId: string | null; people: Array<{ pinyoSound: string }>;
+  invitations: Invitation[]; pinyoEnabled: boolean; finalDestinationId: string | null; people: Array<{ pinyoSound: string; favoriteSongAudio: string }>;
   recentActivity: Activity[];
 };
 

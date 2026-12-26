@@ -10,6 +10,7 @@ import InfoRoundedIcon from '@mui/icons-material/InfoRounded';
 import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
 import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
 import { useCallback, useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 import { useFavorites } from './context/FavoritesContext';
 import { useAvailability } from './context/AvailabilityContext';
 import { useSearch } from './components/searchBar';
@@ -168,7 +169,7 @@ const visibleSpecialItems = specialItems
     || profileEmail.trim().toLowerCase() !== profileBaseline.email.trim().toLowerCase()
     || profilePhone !== profileBaseline.phone;
 
-  const saveProfile = async (event: React.FormEvent<HTMLFormElement>) => {
+  const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setProfileError('');
 

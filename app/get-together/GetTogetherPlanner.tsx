@@ -477,15 +477,16 @@ export default function GetTogetherPlanner() {
       try {
         const response = await fetch(`/api/get-together/groups?status=${groupFilter}`, { cache: 'no-store' });
         const result = await readApiResponse<{ groups: unknown }>(response, 'Could not load your plan groups.');
-        if (!isPlanGroupList(result.groups)) throw new Error('The server returned an invalid plan group list.');
+        const rawGroups = result.groups;
+        if (!isPlanGroupList(rawGroups)) throw new Error('The server returned an invalid plan group list.');
         if (isCancelled) return;
-        setGroups(result.groups);
+        setGroups(rawGroups);
         const requestedGroup = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('group');
-        setSelectedGroupId((current) => result.groups.some((group) => group.id === current)
+        setSelectedGroupId((current) => rawGroups.some((group) => group.id === current)
           ? current
-          : requestedGroup && result.groups.some((group) => group.id === requestedGroup)
+          : requestedGroup && rawGroups.some((group) => group.id === requestedGroup)
             ? requestedGroup
-            : result.groups[0]?.id ?? '');
+            : rawGroups[0]?.id ?? '');
         setAuthRequired(false);
       } catch (loadError) {
         if (isCancelled) return;

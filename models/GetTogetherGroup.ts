@@ -1,6 +1,47 @@
 import mongoose, { Schema } from 'mongoose';
+import type { Types } from 'mongoose';
 
 export const GET_TOGETHER_GROUP_STATUSES = ['ACTIVE', 'ON_HOLD', 'COMPLETED'] as const;
+export type GetTogetherGroupStatus = (typeof GET_TOGETHER_GROUP_STATUSES)[number];
+
+export type GetTogetherGroupStatusHistoryEntry = {
+  fromStatus: GetTogetherGroupStatus;
+  toStatus: GetTogetherGroupStatus;
+  reason: string;
+  changedBy: Types.ObjectId;
+  changedAt: Date;
+};
+
+export type GetTogetherGroupFinalDestinationHistoryEntry = {
+  previousDestinationId: Types.ObjectId | null;
+  destinationId: Types.ObjectId;
+  reason: string;
+  changedBy: Types.ObjectId;
+  changedAt: Date;
+};
+
+export type GetTogetherGroupDoc = {
+  userId: Types.ObjectId;
+  name: string;
+  eventDate: Date | null;
+  eventLocation: string;
+  eventNotes: string;
+  status: GetTogetherGroupStatus;
+  onHoldReason: string;
+  statusChangedAt: Date | null;
+  statusChangedBy: Types.ObjectId | null;
+  statusHistory: GetTogetherGroupStatusHistoryEntry[];
+  completedAt: Date | null;
+  completedBy: Types.ObjectId | null;
+  closingMessage: string;
+  closeIdempotencyKey: string;
+  memoryId: Types.ObjectId | null;
+  pinyoEnabled: boolean;
+  finalDestinationId: Types.ObjectId | null;
+  finalDestinationHistory: GetTogetherGroupFinalDestinationHistoryEntry[];
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 const statusHistorySchema = new Schema(
   {
@@ -51,6 +92,8 @@ const getTogetherGroupSchema = new Schema(
 getTogetherGroupSchema.index({ userId: 1, createdAt: 1 });
 getTogetherGroupSchema.index({ userId: 1, status: 1 });
 
-const GetTogetherGroup = mongoose.models.GetTogetherGroup || mongoose.model('GetTogetherGroup', getTogetherGroupSchema);
+const GetTogetherGroup: mongoose.Model<GetTogetherGroupDoc> =
+  (mongoose.models.GetTogetherGroup as mongoose.Model<GetTogetherGroupDoc>)
+  || mongoose.model<GetTogetherGroupDoc>('GetTogetherGroup', getTogetherGroupSchema);
 
 export default GetTogetherGroup;

@@ -1,4 +1,27 @@
 import mongoose, { Schema } from 'mongoose';
+import type { Types } from 'mongoose';
+
+export type GetTogetherMemoryMemberSnapshot = {
+  personId: Types.ObjectId;
+  displayName: string;
+  description: string;
+  photoPersonId: Types.ObjectId;
+  favoriteSongTitle: string;
+  favoriteSongAudio: string;
+  sequence: number;
+};
+
+export type GetTogetherMemoryDoc = {
+  groupId: Types.ObjectId;
+  createdBy: Types.ObjectId;
+  title: string;
+  closingMessage: string;
+  memberSnapshots: GetTogetherMemoryMemberSnapshot[];
+  endingSongPersonId: Types.ObjectId | null;
+  version: number;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 const memberSnapshotSchema = new Schema(
   {
@@ -27,7 +50,8 @@ const getTogetherMemorySchema = new Schema(
   { timestamps: true },
 );
 
-const GetTogetherMemory = mongoose.models.GetTogetherMemory
-  || mongoose.model('GetTogetherMemory', getTogetherMemorySchema);
+const GetTogetherMemory: mongoose.Model<GetTogetherMemoryDoc> =
+  (mongoose.models.GetTogetherMemory as mongoose.Model<GetTogetherMemoryDoc>)
+  || mongoose.model<GetTogetherMemoryDoc>('GetTogetherMemory', getTogetherMemorySchema);
 
 export default GetTogetherMemory;

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { Button } from '@mui/material';
 import { TEXT } from '../constants';
 import styles from './page.module.css';
@@ -14,7 +15,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     setMessage('');

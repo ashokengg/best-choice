@@ -2,6 +2,9 @@
   "name": "our_app",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -18,7 +21,6 @@
     "framer-motion": "^12.23.24",
     "mongoose": "^9.11.2",
     "next": "^16.5.1",
-    "node": "^25.2.1",
     "nodemailer": "^10.5.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
@@ -29,14 +31,12 @@
     "@babel/preset-react": "^7.29.17",
     "@babel/preset-typescript": "^7.29.17",
     "@belzile/enzyme-adapter-react-19": "^19.0.0",
-    "@cfaester/enzyme-adapter-react-18": "^0.8.0",
     "@tailwindcss/postcss": "^4",
     "@types/enzyme": "^3.10.19",
     "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@wojtekmaj/enzyme-adapter-react-17": "^0.8.0",
     "babel-jest": "^30.5.2",
     "enzyme": "^3.11.0",
     "eslint": "^9",

@@ -6,6 +6,7 @@ import { validateGetTogetherGroup } from '@/lib/getTogetherValidation';
 import GetTogetherActivity from '@/models/GetTogetherActivity';
 import GetTogetherDestination from '@/models/GetTogetherDestination';
 import GetTogetherGroup from '@/models/GetTogetherGroup';
+import type { GetTogetherGroupDoc } from '@/models/GetTogetherGroup';
 import GetTogetherInvitation from '@/models/GetTogetherInvitation';
 import GetTogetherMembership from '@/models/GetTogetherMembership';
 import GetTogetherPerson from '@/models/GetTogetherPerson';
@@ -182,12 +183,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'A plan group with this name already exists. Choose a different name.' }, { status: 409 });
     }
 
-    let group: Awaited<ReturnType<typeof GetTogetherGroup.create>> | null = null;
+    let group: (GetTogetherGroupDoc & mongoose.Document) | null = null;
     const groupData = { userId: user.id, ...input.value };
     const session = await mongoose.startSession();
     try {
       await session.withTransaction(async () => {
-        group = await GetTogetherGroup.create(groupData, { session });
+        const createdGroup = new GetTogetherGroup(groupData);
+        group = await createdGroup.save({ session });
         await GetTogetherMembership.create([{
           groupId: group._id,
           userId: user.id,
@@ -200,7 +202,8 @@ export async function POST(request: Request) {
       const transactionUnavailable = error instanceof Error
         && /transaction numbers are only allowed|replica set|mongos|transactions are not supported/i.test(error.message);
       if (!transactionUnavailable) throw error;
-      group = await GetTogetherGroup.create(groupData);
+      const createdGroup = new GetTogetherGroup(groupData);
+      group = await createdGroup.save();
       try {
         await GetTogetherMembership.create({
           groupId: group._id,

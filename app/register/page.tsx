@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import Link from 'next/link';
 import { Button } from '@mui/material';
 import { TEXT } from '../constants';
@@ -34,7 +35,7 @@ export default function RegisterPage() {
   const emailInvalid = submitted && Boolean(email.trim()) && !isValidEmail(email);
   const passwordInvalid = submitted && passwordStrength !== passwordRules.length;
 
-  const handleRegister = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleRegister = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     setSubmitted(true);

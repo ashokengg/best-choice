@@ -2,7 +2,7 @@ import React, { act } from "react";
 import { mount } from "enzyme";
 import ShopkeeperOrdersPage from "./page";
 import { ORDER_STATUSES, TEXT } from "../../constants";
-import { collectText, flush, findButton, mockFetch } from "../../testUtils";
+import { collectText, flush, findButton, mockFetch } from "../../../testUtils";
 
 const order = {
   id: "order-1",
