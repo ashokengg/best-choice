@@ -298,13 +298,6 @@ const visibleSpecialItems = specialItems
             <HomeRoundedIcon aria-hidden="true" />
             <span>Home</span>
           </Link>
-          {!isAdmin && !isShopkeeper && (
-            <Link aria-label={TEXT.header.favoritesAria(favoriteCount)} className="header-favorites-link" href="/favorites">
-              <FavoriteBorderIcon aria-hidden="true" />
-              <span>{TEXT.header.favorites}</span>
-              {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
-            </Link>
-          )}
         </div>
         <div className="header-actions">
           {isSearchAvailable && (
@@ -388,6 +381,13 @@ const visibleSpecialItems = specialItems
             >
               <MenuIcon aria-hidden="true" />
             </button>
+          )}
+          {!isAdmin && !isShopkeeper && (
+            <Link aria-label={TEXT.header.favoritesAria(favoriteCount)} className="header-favorites-link" href="/favorites">
+              <FavoriteBorderIcon aria-hidden="true" />
+              <span>{TEXT.header.favorites}</span>
+              {favoriteCount > 0 && <span className="header-favorites-count">{favoriteCount}</span>}
+            </Link>
           )}
           <div className="header-account-actions">
             {availabilityError && <span role="alert" className="header-error header-availability-error">{availabilityError}</span>}

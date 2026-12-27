@@ -6,13 +6,25 @@ jest.mock("@/lib/menuAvailability", () => ({ getMenuAvailability: jest.fn() }));
 jest.mock("@/models/Order", () => ({
   __esModule: true,
   default: { find: jest.fn(), create: jest.fn() },
+  ORDER_PAYMENT_METHODS: ["upi", "bank"],
+}));
+jest.mock("@/lib/orderNotifications", () => ({
+  notifyOrderChannels: jest.fn(async () => ({
+    email: { sent: true },
+    whatsapp: { sent: true },
+  })),
 }));
 
 import { getAuthenticatedUser } from "@/lib/auth";
 import { getMenuAvailability } from "@/lib/menuAvailability";
 import Order from "@/models/Order";
 import { DEFAULT_AVAILABILITY } from "@/app/config/availability";
-import { DELIVERY_FEE } from "@/app/config/shop";
+import {
+  DELIVERY_FEE,
+  ORDER_NOTIFICATION_EMAIL,
+  ORDER_NOTIFICATION_WHATSAPP,
+} from "@/app/config/shop";
+import { notifyOrderChannels } from "@/lib/orderNotifications";
 import { PRODUCTS_BY_SLUG } from "@/app/config/products";
 import { TEXT } from "@/app/constants";
 import { GET, POST } from "./route";
@@ -21,6 +33,7 @@ const getAuthUser = getAuthenticatedUser as jest.Mock;
 const getMenu = getMenuAvailability as jest.Mock;
 const orderFind = Order.find as jest.Mock;
 const orderCreate = Order.create as jest.Mock;
+const notifyChannels = notifyOrderChannels as jest.Mock;
 
 function listQuery(orders: Array<Record<string, unknown>>) {
   return {
@@ -257,10 +270,62 @@ describe("/api/orders", () => {
           },
         ],
         total: expectedTotal,
+        paymentMethod: "upi",
         transactionId: "TX123",
         screenshot: expect.any(Buffer),
         screenshotContentType: "image/png",
       });
+    });
+
+    it("emails and WhatsApps the order details to the shop owner", async () => {
+      orderCreate.mockResolvedValue({
+        _id: "order-1",
+        createdAt: new Date("2026-12-27T10:00:00Z"),
+      });
+      const response = await POST(
+        formRequest({ ...validFields, paymentMethod: "bank" }, pngFile()),
+      );
+      expect(response.status).toBe(201);
+      const product = PRODUCTS_BY_SLUG.bonda;
+      const expectedTotal = product.price * 2 + DELIVERY_FEE;
+
+      expect(orderCreate).toHaveBeenCalledWith(
+        expect.objectContaining({ paymentMethod: "bank" }),
+      );
+      expect(notifyChannels).toHaveBeenCalledTimes(1);
+      expect(notifyChannels).toHaveBeenCalledWith(
+        {
+          orderId: "order-1",
+          customerName: "Ada Lovelace",
+          mobile: "9876543210",
+          items: [
+            {
+              slug: product.slug,
+              title: product.title,
+              price: product.price,
+              quantity: 2,
+            },
+          ],
+          total: expectedTotal,
+          paymentMethod: TEXT.checkout.bankPaymentMethod,
+          transactionId: "TX123",
+          createdAt: new Date("2026-12-27T10:00:00Z"),
+        },
+        {
+          emailRecipients: [ORDER_NOTIFICATION_EMAIL],
+          whatsAppRecipient: ORDER_NOTIFICATION_WHATSAPP,
+        },
+      );
+    });
+
+    it("still returns 201 when notification delivery fails", async () => {
+      const consoleError = jest
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+      notifyChannels.mockRejectedValueOnce(new Error("smtp down"));
+      const response = await POST(formRequest(validFields, pngFile()));
+      expect(response.status).toBe(201);
+      consoleError.mockRestore();
     });
 
     it("returns 500 when creating the order fails", async () => {

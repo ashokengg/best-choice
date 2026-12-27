@@ -7,6 +7,8 @@ import {
 } from "./products";
 import {
   DELIVERY_FEE,
+  ORDER_NOTIFICATION_EMAIL,
+  ORDER_NOTIFICATION_WHATSAPP,
   SHOP_LOCATION,
   SHOP_NAME,
   SHOP_UPI_ID,
@@ -61,10 +63,12 @@ describe("app/config/products", () => {
 describe("app/config/shop", () => {
   it("exposes shop metadata", () => {
     expect(SHOP_NAME).toBe(TEXT.app.name);
-    expect(SHOP_UPI_ID).toBe("shopname@upi");
+    expect(SHOP_UPI_ID).toBe("ak.albert@ybl");
     expect(SHOPKEEPER_MOBILE).toBe("");
     expect(DELIVERY_FEE).toBe(20);
     expect(SHOP_LOCATION).toEqual({ latitude: 14.327654, longitude: 79.89926 });
+    expect(ORDER_NOTIFICATION_EMAIL).toBe("ashokengg98@gmail.com");
+    expect(ORDER_NOTIFICATION_WHATSAPP).toBe("9666216153");
   });
 });
 

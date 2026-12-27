@@ -23,6 +23,7 @@ type ShopOrder = {
   mobile: string;
   items: OrderItem[];
   total: number;
+  paymentMethod?: string;
   transactionId: string;
   paymentStatus: PaymentStatus;
   orderStatus: OrderStatus;
@@ -167,7 +168,7 @@ export default function ShopkeeperOrdersPage() {
                   <li key={item.slug}>{item.quantity} × {item.title} — {TEXT.money.symbol}{item.price * item.quantity}</li>
                 ))}
               </ul>
-              <p><strong>{TEXT.common.total}</strong> {TEXT.money.symbol}{order.total} · <strong>{TEXT.common.payment}</strong> {TEXT.checkout.paymentMethod}</p>
+              <p><strong>{TEXT.common.total}</strong> {TEXT.money.symbol}{order.total} · <strong>{TEXT.common.payment}</strong> {order.paymentMethod === 'bank' ? TEXT.checkout.bankPaymentMethod : TEXT.checkout.paymentMethod}</p>
               <p><strong>{TEXT.shopkeeperOrders.paymentStatus}</strong> {order.paymentStatus}</p>
               <p><strong>{TEXT.shopkeeperOrders.orderStatus}</strong> {order.orderStatus}</p>
               <p><strong>{TEXT.shopkeeperOrders.dateTime}</strong> {new Date(order.createdAt).toLocaleString()}</p>

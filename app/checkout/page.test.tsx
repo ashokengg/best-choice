@@ -2,7 +2,7 @@ import React, { act } from "react";
 import { mount } from "enzyme";
 import CheckoutPage from "./page";
 import { CartProvider, useCart } from "../context/CartContext";
-import { DELIVERY_FEE, SHOP_UPI_ID } from "../config/shop";
+import { DELIVERY_FEE, SHOP_BANK_ACCOUNT_NUMBER, SHOP_BANK_IFSC_CODE, SHOP_CREDIT_LIMIT, SHOP_PAYMENT_ACCOUNT_NAME, SHOP_UPI_ID } from "../config/shop";
 import { TEXT } from "../constants";
 import { collectText, flush, findButton, mockFetch } from "../../testUtils";
 
@@ -99,7 +99,11 @@ describe("app/checkout page", () => {
 
     const text = collectText(wrapper);
     expect(text).toContain(TEXT.checkout.demoBanner);
+    expect(text).not.toContain("DEMO CHECKOUT");
+    expect(text).toContain(SHOP_PAYMENT_ACCOUNT_NAME);
     expect(text).toContain(SHOP_UPI_ID);
+    expect(text).toContain(TEXT.checkout.creditLimit);
+    expect(text).toContain(`${TEXT.money.symbol}${SHOP_CREDIT_LIMIT}`);
     expect(text).toContain(`${TEXT.money.symbol}${120 + DELIVERY_FEE}`);
     expect(wrapper.find("svg").length).toBeGreaterThan(0);
     expect(
@@ -108,6 +112,36 @@ describe("app/checkout page", () => {
         .filterWhere((a) => String(a.prop("href")).startsWith("upi://pay?"))
         .length,
     ).toBeGreaterThan(0);
+  });
+
+  it("switches between UPI and bank account payment details", async () => {
+    const { wrapper } = renderCheckout();
+    await flush();
+    wrapper.update();
+
+    expect(collectText(wrapper)).toContain(SHOP_UPI_ID);
+    expect(collectText(wrapper)).not.toContain(SHOP_BANK_ACCOUNT_NUMBER);
+
+    act(() => {
+      findButton(wrapper, TEXT.checkout.payUsingBank).prop("onClick")();
+    });
+    wrapper.update();
+
+    const text = collectText(wrapper);
+    expect(text).not.toContain(SHOP_UPI_ID);
+    expect(text).toContain(SHOP_PAYMENT_ACCOUNT_NAME);
+    expect(text).toContain(SHOP_BANK_ACCOUNT_NUMBER);
+    expect(text).toContain(SHOP_BANK_IFSC_CODE);
+    expect(text).toContain(`${TEXT.money.symbol}${SHOP_CREDIT_LIMIT}`);
+    expect(wrapper.find("svg").length).toBe(0);
+
+    act(() => {
+      findButton(wrapper, TEXT.checkout.paymentMethod).prop("onClick")();
+    });
+    wrapper.update();
+
+    expect(collectText(wrapper)).toContain(SHOP_UPI_ID);
+    expect(collectText(wrapper)).not.toContain(SHOP_BANK_ACCOUNT_NUMBER);
   });
 
   it("prefills customer details from the signed-in account", async () => {
@@ -166,7 +200,7 @@ describe("app/checkout page", () => {
     });
     wrapper.update();
     expect(writeText).toHaveBeenCalledWith(SHOP_UPI_ID);
-    expect(collectText(wrapper)).toContain(TEXT.checkout.upiCopied);
+    expect(collectText(wrapper)).toContain(TEXT.checkout.copied);
   });
 
   it("shows a copy failure message when clipboard access fails", async () => {
@@ -188,7 +222,7 @@ describe("app/checkout page", () => {
       )();
     });
     wrapper.update();
-    expect(collectText(wrapper)).toContain(TEXT.checkout.copyFailed);
+    expect(collectText(wrapper)).toContain(TEXT.checkout.copyManuallyFailed);
     consoleError.mockRestore();
   });
 
@@ -251,6 +285,7 @@ describe("app/checkout page", () => {
     expect(formData.get("customerName")).toBe("Ada Lovelace");
     expect(formData.get("mobile")).toBe("9876543210");
     expect(formData.get("transactionId")).toBe("TX999");
+    expect(formData.get("paymentMethod")).toBe("upi");
     expect(JSON.parse(String(formData.get("items")))).toEqual([
       { slug: "dosa", quantity: 1 },
     ]);

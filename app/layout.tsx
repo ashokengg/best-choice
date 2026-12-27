@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import styles from "./layout.module.css";
 import { TEXT } from "./constants";
 import SankrantiAnimation from "./components/SankrantiAnimation";
+import TopBanner from "./components/TopBanner";
 import ChatAssistant from "./components/ChatAssistant";
 import FloatingCheckout from "./components/floatingCheckout";
 import { AccountRoleProvider } from "./context/AccountRoleContext";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <SearchProvider>
                   <SankrantiAnimation />
                   <Header />
+                  <TopBanner />
                   <FloatingCheckout />
                   <ChatAssistant />
                   {children}

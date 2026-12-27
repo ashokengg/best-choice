@@ -93,6 +93,72 @@
   font-size: 20px;
 }
 
+.methodSwitch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #eef4fb;
+}
+
+.methodTab {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #245c91;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.methodTabActive {
+  background: #1976d2;
+  color: white;
+}
+
+.methodHeading {
+  margin: 18px 0 12px;
+}
+
+.paymentDetails {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(38, 59, 44, 0.14);
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.detailRow dt {
+  color: #4b6b55;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detailRow dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  text-align: right;
+}
+
+.copyInline {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
 .qrContainer {
   display: inline-block;
   padding: 12px;

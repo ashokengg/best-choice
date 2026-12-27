@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ORDER_STATUSES, TEXT } from '@/app/constants';
+import { ORDER_STATUSES } from '@/app/constants';
 
 describe('models/Order', () => {
   beforeAll(() => {
@@ -20,7 +20,8 @@ describe('models/Order', () => {
     expect(schema.path('screenshotContentType').options.required).toBe(true);
     expect(schema.path('paymentStatus').options.default).toBe(ORDER_STATUSES.paymentPending);
     expect(schema.path('orderStatus').options.default).toBe(ORDER_STATUSES.paymentPending);
-    expect(schema.path('paymentMethod').options.enum).toEqual([TEXT.checkout.paymentMethod]);
+    expect(schema.path('paymentMethod').options.enum).toEqual(['upi', 'bank']);
+    expect(schema.path('paymentMethod').options.default).toBe('upi');
     expect(schema.path('paymentStatus').options.enum).toEqual([
       ORDER_STATUSES.paymentPending,
       ORDER_STATUSES.paymentVerified,
@@ -45,6 +46,24 @@ describe('models/Order', () => {
     await expect(doc.validate()).resolves.toBeUndefined();
     expect(doc.paymentStatus).toBe(ORDER_STATUSES.paymentPending);
     expect(doc.orderStatus).toBe(ORDER_STATUSES.paymentPending);
+    expect(doc.paymentMethod).toBe('upi');
+  });
+
+  it('accepts the bank payment method', async () => {
+    const Order = require('./Order').default;
+    const doc = new Order({
+      userId: new mongoose.Types.ObjectId(),
+      customerName: 'Ada Lovelace',
+      mobile: '9876543210',
+      items: [],
+      total: 140,
+      paymentMethod: 'bank',
+      transactionId: 'TX123',
+      screenshot: Buffer.from('img'),
+      screenshotContentType: 'image/png',
+    });
+    await expect(doc.validate()).resolves.toBeUndefined();
+    expect(doc.paymentMethod).toBe('bank');
   });
 
   it('rejects invalid statuses', async () => {

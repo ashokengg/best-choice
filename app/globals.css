@@ -2292,7 +2292,7 @@ nav {
    expandable panel below (visible at <=400px and in the 401-560px panel). */
 @media (max-width: 560px) {
   .header .header-brand .header-home-link,
-  .header .header-brand .header-favorites-link,
+  .header .header-actions .header-favorites-link,
   .header .header-actions .header-find-shop {
     display: none;
   }

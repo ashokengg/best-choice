@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useCart } from '../context/CartContext';
-import { DELIVERY_FEE, SHOP_NAME, SHOP_UPI_ID } from '../config/shop';
+import { DELIVERY_FEE, SHOP_BANK_ACCOUNT_NUMBER, SHOP_BANK_IFSC_CODE, SHOP_CREDIT_LIMIT, SHOP_NAME, SHOP_PAYMENT_ACCOUNT_NAME, SHOP_UPI_ID, type PaymentMethod } from '../config/shop';
 import { TEXT } from '../constants';
 import styles from './page.module.css';
 
@@ -23,6 +23,7 @@ export default function CheckoutPage() {
   const [accountError, setAccountError] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi');
 
   const subtotal = cartItems.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
   const total = subtotal + DELIVERY_FEE;
@@ -78,14 +79,19 @@ export default function CheckoutPage() {
     return () => URL.revokeObjectURL(url);
   }, [screenshot]);
 
-  const copyUpiId = async () => {
+  const copyValue = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(SHOP_UPI_ID);
-      setCopyMessage(TEXT.checkout.upiCopied);
+      await navigator.clipboard.writeText(value);
+      setCopyMessage(TEXT.checkout.copied);
     } catch (error) {
-      console.error('Could not copy the UPI ID.', error);
-      setCopyMessage(TEXT.checkout.copyFailed);
+      console.error('Could not copy payment details.', error);
+      setCopyMessage(TEXT.checkout.copyManuallyFailed);
     }
+  };
+
+  const copyUpiId = () => {
+    setCopyMessage('');
+    return copyValue(SHOP_UPI_ID);
   };
 
   const handleScreenshotChange = (file: File | undefined) => {
@@ -118,6 +124,7 @@ export default function CheckoutPage() {
       form.set('customerName', customerName.trim());
       form.set('mobile', mobile);
       form.set('transactionId', transactionId.trim());
+      form.set('paymentMethod', paymentMethod);
       form.set('items', JSON.stringify(cartItems.map(({ slug, quantity }) => ({ slug, quantity }))));
       form.set('screenshot', screenshot);
 
@@ -145,6 +152,7 @@ export default function CheckoutPage() {
           <h1>{TEXT.checkout.successHeading}</h1>
           <p>{TEXT.checkout.orderId(orderId)}</p>
           <p>{TEXT.checkout.successDetails}</p>
+          <p>{TEXT.checkout.orderSentNotice}</p>
           <p><strong>{TEXT.checkout.paymentPending}</strong></p>
           <p className={styles.warning}>
             {TEXT.checkout.paymentNotVerified}
@@ -197,18 +205,85 @@ export default function CheckoutPage() {
         </section>
 
         <section className={`${styles.panel} ${styles.centered}`}>
-          <h2>{TEXT.checkout.payUsingUpi}</h2>
-          <div className={styles.qrContainer}>
-            <QRCodeSVG value={upiUri} size={190} level="M" includeMargin />
+          <h2>{TEXT.checkout.paymentMethodHeading}</h2>
+          <div className={styles.methodSwitch} role="tablist" aria-label={TEXT.checkout.paymentMethodHeading}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={paymentMethod === 'upi'}
+              className={`${styles.methodTab} ${paymentMethod === 'upi' ? styles.methodTabActive : ''}`}
+              onClick={() => { setPaymentMethod('upi'); setCopyMessage(''); }}
+            >
+              {TEXT.checkout.paymentMethod}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={paymentMethod === 'bank'}
+              className={`${styles.methodTab} ${paymentMethod === 'bank' ? styles.methodTabActive : ''}`}
+              onClick={() => { setPaymentMethod('bank'); setCopyMessage(''); }}
+            >
+              {TEXT.checkout.payUsingBank}
+            </button>
           </div>
-          <p className={styles.upiLabel}>{TEXT.checkout.upiId}</p>
-          <p className={styles.upiId}>{SHOP_UPI_ID}</p>
-          <button type="button" onClick={copyUpiId} className={styles.secondaryButton}>{TEXT.checkout.copyUpiId}</button>
-          {copyMessage && <p role="status">{copyMessage}</p>}
-          <p>
-            <a href={upiUri} className={styles.primaryButton}>{TEXT.checkout.payNow}</a>
-          </p>
-          <p className={styles.safetyNote}>{TEXT.checkout.safetyNote}</p>
+          {paymentMethod === 'upi' ? (
+            <div>
+              <h3 className={styles.methodHeading}>{TEXT.checkout.payUsingUpi}</h3>
+              <div className={styles.qrContainer}>
+                <QRCodeSVG value={upiUri} size={190} level="M" includeMargin />
+              </div>
+              <dl className={styles.paymentDetails}>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.accountName}</dt>
+                  <dd>{SHOP_PAYMENT_ACCOUNT_NAME}</dd>
+                </div>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.upiId}</dt>
+                  <dd className={styles.upiId}>{SHOP_UPI_ID}</dd>
+                </div>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.creditLimit}</dt>
+                  <dd>{TEXT.money.symbol}{SHOP_CREDIT_LIMIT}</dd>
+                </div>
+              </dl>
+              <button type="button" onClick={copyUpiId} className={styles.secondaryButton}>{TEXT.checkout.copyUpiId}</button>
+              {copyMessage && <p role="status">{copyMessage}</p>}
+              <p>
+                <a href={upiUri} className={styles.primaryButton}>{TEXT.checkout.payNow}</a>
+              </p>
+              <p className={styles.safetyNote}>{TEXT.checkout.safetyNote}</p>
+            </div>
+          ) : (
+            <div>
+              <h3 className={styles.methodHeading}>{TEXT.checkout.payUsingBank}</h3>
+              <dl className={styles.paymentDetails}>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.accountName}</dt>
+                  <dd>{SHOP_PAYMENT_ACCOUNT_NAME}</dd>
+                </div>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.accountNumber}</dt>
+                  <dd className={styles.upiId}>
+                    {SHOP_BANK_ACCOUNT_NUMBER}
+                    <button type="button" onClick={() => { setCopyMessage(''); return copyValue(SHOP_BANK_ACCOUNT_NUMBER); }} className={`${styles.secondaryButton} ${styles.copyInline}`}>{TEXT.checkout.copy}</button>
+                  </dd>
+                </div>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.ifscCode}</dt>
+                  <dd className={styles.upiId}>
+                    {SHOP_BANK_IFSC_CODE}
+                    <button type="button" onClick={() => { setCopyMessage(''); return copyValue(SHOP_BANK_IFSC_CODE); }} className={`${styles.secondaryButton} ${styles.copyInline}`}>{TEXT.checkout.copy}</button>
+                  </dd>
+                </div>
+                <div className={styles.detailRow}>
+                  <dt>{TEXT.checkout.creditLimit}</dt>
+                  <dd>{TEXT.money.symbol}{SHOP_CREDIT_LIMIT}</dd>
+                </div>
+              </dl>
+              {copyMessage && <p role="status">{copyMessage}</p>}
+              <p className={styles.safetyNote}>{TEXT.checkout.bankTransferNote}</p>
+            </div>
+          )}
         </section>
       </div>
 

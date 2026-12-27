@@ -1,5 +1,7 @@
 import mongoose, { Schema } from "mongoose";
-import { ORDER_STATUSES, TEXT } from "@/app/constants";
+import { ORDER_STATUSES } from "@/app/constants";
+
+export const ORDER_PAYMENT_METHODS = ['upi', 'bank'] as const;
 
 const orderSchema = new Schema(
   {
@@ -19,7 +21,11 @@ const orderSchema = new Schema(
       required: true,
     },
     total: { type: Number, required: true },
-    paymentMethod: { type: String, enum: [TEXT.checkout.paymentMethod], default: TEXT.checkout.paymentMethod },
+    paymentMethod: {
+      type: String,
+      enum: ORDER_PAYMENT_METHODS,
+      default: 'upi',
+    },
     screenshot: { type: Buffer, required: true, select: false },
     screenshotContentType: { type: String, required: true, select: false },
     transactionId: { type: String, required: true, trim: true },

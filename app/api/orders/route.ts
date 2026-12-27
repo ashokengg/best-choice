@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { getAuthenticatedUser } from "@/lib/auth";
-import { DELIVERY_FEE } from "@/app/config/shop";
+import { DELIVERY_FEE, ORDER_NOTIFICATION_EMAIL, ORDER_NOTIFICATION_WHATSAPP } from "@/app/config/shop";
+import { notifyOrderChannels } from "@/lib/orderNotifications";
+import Order, { ORDER_PAYMENT_METHODS } from "@/models/Order";
 import { PRODUCTS_BY_SLUG } from "@/app/config/products";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getMenuAvailability } from "@/lib/menuAvailability";
-import Order from "@/models/Order";
 import { TEXT } from "@/app/constants";
 
 export const runtime = "nodejs";
@@ -52,6 +53,10 @@ export async function POST(request: Request) {
     const customerName = String(form.get("customerName") || "").trim();
     const mobile = String(form.get("mobile") || "").trim();
     const transactionId = String(form.get("transactionId") || "").trim();
+    const rawPaymentMethod = String(form.get("paymentMethod") || "upi").trim().toLowerCase();
+    const paymentMethod = (ORDER_PAYMENT_METHODS as readonly string[]).includes(rawPaymentMethod)
+      ? rawPaymentMethod
+      : "upi";
     const image = form.get("screenshot");
     let rawItems: unknown;
     try {
@@ -101,9 +106,29 @@ export async function POST(request: Request) {
       mobile,
       items,
       total,
+      paymentMethod,
       transactionId,
       screenshot: Buffer.from(await image.arrayBuffer()),
       screenshotContentType: image.type,
+    });
+
+    // Notify the shop owner by email and WhatsApp. Delivery failures must not
+    // fail an order that is already saved, so they are only logged.
+    const createdAt = order.createdAt instanceof Date ? order.createdAt : new Date();
+    await notifyOrderChannels(
+      {
+        orderId: String(order._id),
+        customerName,
+        mobile,
+        items: items.map(({ slug, title, price, quantity }) => ({ slug, title, price, quantity })),
+        total,
+        paymentMethod: paymentMethod === "bank" ? TEXT.checkout.bankPaymentMethod : TEXT.checkout.paymentMethod,
+        transactionId,
+        createdAt,
+      },
+      { emailRecipients: [ORDER_NOTIFICATION_EMAIL], whatsAppRecipient: ORDER_NOTIFICATION_WHATSAPP },
+    ).catch((error: unknown) => {
+      console.error("Could not send order notifications:", error);
     });
 
     return NextResponse.json({ orderId: String(order._id), total }, { status: 201 });
