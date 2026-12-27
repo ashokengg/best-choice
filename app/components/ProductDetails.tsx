@@ -19,6 +19,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         <h1 className={styles.title}>{product.title.toUpperCase()}</h1>
         <AvailabilityToggle slug={product.slug} title={product.title} />
         <p className={styles.description}>{product.detailDescription ?? product.description ?? product.tagline}</p>
+        <p className={styles.quantity}>Qty: {product.quantity}</p>
         {product.details && (
           <ul className={styles.details}>
             {product.details.map((detail) => <li key={detail}>{detail}</li>)}

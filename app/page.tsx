@@ -127,6 +127,7 @@ export default function SnackCards() {
                 </div>
                 <p className={styles.tagline}>{item.tagline}</p>
                 <AvailabilityToggle slug={item.slug} title={item.title} />
+                <p>Qty: {item.quantity}</p>
                 <div className={styles.actions}>
                   <span className={styles.price}>{TEXT.money.symbol}{item.price}</span>
                   <div className={styles.quantityControl}>

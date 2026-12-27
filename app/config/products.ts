@@ -8,6 +8,7 @@ export type Product = {
   detailDescription?: string;
   details?: string[];
   price: number;
+  quantity: number;
   img: string;
 };
 

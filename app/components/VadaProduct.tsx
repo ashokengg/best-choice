@@ -20,6 +20,7 @@ export default function VadaProduct({ product }: { product: Product }) {
       <h1>{product.title}</h1>
       <AvailabilityToggle slug={product.slug} title={product.title} />
       <p>{product.detailDescription ?? product.description ?? product.tagline}</p>
+      <p>Qty: {product.quantity}</p>
       {product.details && (
         <ul>
           {product.details.map((detail) => <li key={detail}>{detail}</li>)}

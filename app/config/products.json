@@ -10,7 +10,8 @@
       "Texture & Flavor: Dosa is thin, golden-brown, and crispy on the outside, with a soft center. Its flavor is mildly savory with a hint of sourness from fermentation.",
       "Serving Style: Traditionally served hot with coconut chutney, tomato chutney, and sambar. Variations include masala dosa (stuffed with spiced potato filling), rava dosa (made with semolina), paneer dosa, and many more."
     ],
-    "price": 60,
+    "price": 10,
+    "quantity": 1,
     "img": "/images/dosa-photo.jpg"
   },
   {
@@ -24,7 +25,8 @@
       "Serving Style: Typically served hot with coconut chutney, tomato chutney, or sambar. In Karnataka and Andhra Pradesh, it’s a favorite tea-time snack.",
       "Texture & Flavor: Crispy outside, soft inside, with a balance of spice and comfort."
     ],
-    "price": 40,
+    "price": 10,
+    "quantity": 3,
     "img": "/images/bonda-photo.jpg"
   },
   {
@@ -40,7 +42,8 @@
       "Bajji pairs wonderfully with coconut chutney, mint chutney, or simply a cup of hot chai.",
       "Regional Variations: Bajji is known by different names across India — onion bhaji in Maharashtra, bhajia in Gujarat, and pakora in North India. Despite the variations, the essence remains the same: crispy fritters made from gram flour batter."
     ],
-    "price": 35,
+    "price": 10,
+    "quantity": 2,
     "img": "/images/bajji-photo.jpg"
   },
   {
@@ -54,7 +57,8 @@
       "Traditionally seasoned with curry leaves, pepper, and green chili.",
       "Served hot with coconut chutney and sambar."
     ],
-    "price": 30,
+    "price": 10,
+    "quantity": 2,
     "img": "/images/medu-vada-photo.jpg"
   },
   {
@@ -68,7 +72,8 @@
       "Seasoned with onion, curry leaves, ginger, and green chili.",
       "Enjoyed hot as a tea-time snack or alongside chutney."
     ],
-    "price": 30,
+    "price": 10,
+    "quantity": 2,
     "img": "/images/masala-vada-photo.jpg"
   },
   {
@@ -83,14 +88,16 @@
       "Light, airy, and golden brown, with a crisp exterior and soft interior.",
       "Serving Tip: Enjoy hot, straight from the pan for maximum fluffiness. Symbol of warmth and hospitality in Indian households."
     ],
-    "price": 60,
+    "price": 10,
+    "quantity": 1,
     "img": "/images/puri-photo.jpg"
   },
   {
     "slug": "idli",
     "title": "Idli",
     "tagline": "Soft steamed rice cakes",
-    "price": 40,
+    "price": 10,
+    "quantity": 3,
     "img": "/images/idli-photo.jpg"
   },
   {
@@ -98,6 +105,7 @@
     "title": "Upma",
     "tagline": "Savory semolina delight",
     "price": 50,
+    "quantity": 1,
     "img": "/images/upma-photo.jpg"
   },
   {
@@ -105,6 +113,7 @@
     "title": "Pesarattu",
     "tagline": "Protein-rich green gram dosa",
     "price": 65,
+    "quantity": 2,
     "img": "/images/pesarattu-photo.jpg"
   },
   {
@@ -112,6 +121,7 @@
     "title": "Samosa",
     "tagline": "Crispy pastry with spiced filling",
     "price": 30,
+    "quantity": 2,
     "img": "/images/samosa-photo.jpg"
   },
   {
@@ -119,6 +129,7 @@
     "title": "Pakora",
     "tagline": "Golden fritters with crunch",
     "price": 35,
+    "quantity": 2,
     "img": "/images/pakora-photo.jpg"
   },
   {
@@ -126,6 +137,7 @@
     "title": "Bhel Puri",
     "tagline": "Tangy puffed rice mix",
     "price": 45,
+    "quantity": 1,
     "img": "/images/bhel-puri-photo.jpg"
   },
   {
@@ -133,6 +145,7 @@
     "title": "Sev Puri",
     "tagline": "Crisp puris with chutneys & sev",
     "price": 55,
+    "quantity": 1,
     "img": "/images/sev-puri-photo.jpg"
   },
   {
@@ -140,20 +153,23 @@
     "title": "Pav Bhaji",
     "tagline": "Buttery bread with spicy mash",
     "price": 80,
+    "quantity": 1,
     "img": "/images/pav-bhaji-photo.jpg"
   },
   {
     "slug": "jalebi",
     "title": "Jalebi",
     "tagline": "Sweet golden spirals",
-    "price": 50,
+    "price": 20,
+    "quantity": 1,
     "img": "/images/jalebi-photo.jpg"
   },
   {
     "slug": "vada",
     "title": "Vada",
     "tagline": "Crispy savory vada",
-    "price": 30,
+    "price": 10,
+    "quantity": 2,
     "img": "/images/vada-photo.jpg"
   }
 ]
